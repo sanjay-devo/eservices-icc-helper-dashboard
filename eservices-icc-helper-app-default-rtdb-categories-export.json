@@ -21,7 +21,8 @@
         "title": "Check Aadhaar Update Status"
       }
     ],
-    "title": "Aadhaar Services"
+    "title": "Aadhaar Services",
+    "visibility": true
   },
   {
     "icon_url": "https://drive.google.com/uc?export=download&id=1xq1OP3ZecWu_wTM19YwwkxXdx75SkdUb",
@@ -44,7 +45,8 @@
         "title": "Correction in PAN Card Details"
       }
     ],
-    "title": "PAN Card Services"
+    "title": "PAN Card Services",
+    "visibility": true
   },
   {
     "icon_url": "https://drive.google.com/uc?export=download&id=1bO9D59uQP2LW1aqL-BWrYiXZi9VzNSjs",
@@ -67,7 +69,8 @@
         "title": "Search Name in Electoral Roll"
       }
     ],
-    "title": "Voter ID Services"
+    "title": "Voter ID Services",
+    "visibility": true
   },
   {
     "icon_url": "https://drive.google.com/uc?export=download&id=1RR-rWthZn33xv24slg6vIoyJrsQjbytd",
@@ -90,7 +93,8 @@
         "title": "Download E-Ration Card"
       }
     ],
-    "title": "Ration Card Services"
+    "title": "Ration Card Services",
+    "visibility": true
   },
   {
     "icon_url": "https://drive.google.com/uc?export=download&id=1XuNAxXDnAAJg1W1pCuVecBJU1e7g19Be",
@@ -113,7 +117,8 @@
         "title": "Book Appointment at Passport Kendra"
       }
     ],
-    "title": "Passport Services"
+    "title": "Passport Services",
+    "visibility": true
   },
   {
     "icon_url": "https://drive.google.com/uc?export=download&id=1pq9PSLB79LpVFwD9ZQNFed_7i_NQKvFg",
@@ -136,7 +141,8 @@
         "title": "Find Empanelled Hospitals"
       }
     ],
-    "title": "Ayushman Bharat Services"
+    "title": "Ayushman Bharat Services",
+    "visibility": true
   },
   {
     "icon_url": "https://drive.google.com/uc?export=download&id=1xv5Jx12zilsuy85sEsVQg-sNcV5-3mOm",
@@ -159,7 +165,8 @@
         "title": "Download Virtual Driving License"
       }
     ],
-    "title": "Driving License Services"
+    "title": "Driving License Services",
+    "visibility": true
   },
   {
     "icon_url": "https://indiacybercafe.com/wp-content/uploads/2026/02/icc-logo-bgremoved.png",
@@ -242,7 +249,8 @@
         "title": "Download Income Tax Intimation"
       }
     ],
-    "title": "Income Tax & ITR Services"
+    "title": "Income Tax & ITR Services",
+    "visibility": false
   },
   {
     "icon_url": "https://indiacybercafe.com/wp-content/uploads/2026/02/icc-logo-bgremoved.png",
@@ -309,7 +317,8 @@
         "title": "EPFO Grievance"
       }
     ],
-    "title": "EPFO & PF Services"
+    "title": "EPFO & PF Services",
+    "visibility": false
   },
   {
     "icon_url": "https://indiacybercafe.com/wp-content/uploads/2026/02/icc-logo-bgremoved.png",
@@ -376,7 +385,8 @@
         "title": "DigiLocker Account Recovery"
       }
     ],
-    "title": "DigiLocker Services"
+    "title": "DigiLocker Services",
+    "visibility": false
   },
   {
     "icon_url": "https://indiacybercafe.com/wp-content/uploads/2026/02/icc-logo-bgremoved.png",
@@ -423,7 +433,8 @@
         "title": "e-Shram Grievance"
       }
     ],
-    "title": "e-Shram Services"
+    "title": "e-Shram Services",
+    "visibility": false
   },
   {
     "icon_url": "https://indiacybercafe.com/wp-content/uploads/2026/02/icc-logo-bgremoved.png",
@@ -470,7 +481,8 @@
         "title": "MSME Certificate Download"
       }
     ],
-    "title": "Udyam MSME Services"
+    "title": "Udyam MSME Services",
+    "visibility": false
   },
   {
     "icon_url": "https://indiacybercafe.com/wp-content/uploads/2026/02/icc-logo-bgremoved.png",
@@ -537,7 +549,8 @@
         "title": "GST Grievance"
       }
     ],
-    "title": "GST Services"
+    "title": "GST Services",
+    "visibility": false
   },
   {
     "icon_url": "https://indiacybercafe.com/wp-content/uploads/2026/02/icc-logo-bgremoved.png",
@@ -588,7 +601,8 @@
         "title": "FSSAI Grievance"
       }
     ],
-    "title": "FSSAI Food License Services"
+    "title": "FSSAI Food License Services",
+    "visibility": false
   },
   {
     "icon_url": "https://indiacybercafe.com/wp-content/uploads/2026/02/icc-logo-bgremoved.png",
@@ -659,7 +673,8 @@
         "title": "RTO Appointment"
       }
     ],
-    "title": "Vehicle & RTO Services"
+    "title": "Vehicle & RTO Services",
+    "visibility": false
   },
   {
     "icon_url": "https://indiacybercafe.com/wp-content/uploads/2026/02/icc-logo-bgremoved.png",
@@ -734,7 +749,8 @@
         "title": "Certificate Application Status"
       }
     ],
-    "title": "Certificates & e-District Services"
+    "title": "Certificates & e-District Services",
+    "visibility": false
   },
   {
     "icon_url": "https://indiacybercafe.com/wp-content/uploads/2026/02/icc-logo-bgremoved.png",
@@ -793,7 +809,8 @@
         "title": "Marriage Certificate Correction"
       }
     ],
-    "title": "Birth, Death & Family Services"
+    "title": "Birth, Death & Family Services",
+    "visibility": false
   },
   {
     "icon_url": "https://indiacybercafe.com/wp-content/uploads/2026/02/icc-logo-bgremoved.png",
@@ -844,7 +861,8 @@
         "title": "Pension Profile Update"
       }
     ],
-    "title": "Government Pension Services"
+    "title": "Government Pension Services",
+    "visibility": false
   },
   {
     "icon_url": "https://indiacybercafe.com/wp-content/uploads/2026/02/icc-logo-bgremoved.png",
@@ -907,7 +925,8 @@
         "title": "Agriculture Scheme Status"
       }
     ],
-    "title": "PM Kisan & Agriculture Services"
+    "title": "PM Kisan & Agriculture Services",
+    "visibility": false
   },
   {
     "icon_url": "https://indiacybercafe.com/wp-content/uploads/2026/02/icc-logo-bgremoved.png",
@@ -962,7 +981,8 @@
         "title": "Student Scholarship Grievance"
       }
     ],
-    "title": "Scholarship & Student Services"
+    "title": "Scholarship & Student Services",
+    "visibility": false
   },
   {
     "icon_url": "https://indiacybercafe.com/wp-content/uploads/2026/02/icc-logo-bgremoved.png",
@@ -1033,7 +1053,8 @@
         "title": "Entrance Exam Registration"
       }
     ],
-    "title": "Education & Exam Services"
+    "title": "Education & Exam Services",
+    "visibility": false
   },
   {
     "icon_url": "https://indiacybercafe.com/wp-content/uploads/2026/02/icc-logo-bgremoved.png",
@@ -1088,7 +1109,8 @@
         "title": "Job Portal Profile Creation"
       }
     ],
-    "title": "Employment & Job Services"
+    "title": "Employment & Job Services",
+    "visibility": false
   },
   {
     "icon_url": "https://indiacybercafe.com/wp-content/uploads/2026/02/icc-logo-bgremoved.png",
@@ -1143,7 +1165,8 @@
         "title": "Banking Grievance Assistance"
       }
     ],
-    "title": "Banking & Financial Services"
+    "title": "Banking & Financial Services",
+    "visibility": false
   },
   {
     "icon_url": "https://indiacybercafe.com/wp-content/uploads/2026/02/icc-logo-bgremoved.png",
@@ -1198,7 +1221,8 @@
         "title": "Insurance Grievance"
       }
     ],
-    "title": "Insurance Services"
+    "title": "Insurance Services",
+    "visibility": false
   },
   {
     "icon_url": "https://indiacybercafe.com/wp-content/uploads/2026/02/icc-logo-bgremoved.png",
@@ -1253,7 +1277,8 @@
         "title": "Transport Service Assistance"
       }
     ],
-    "title": "FASTag & Transport Services"
+    "title": "FASTag & Transport Services",
+    "visibility": false
   },
   {
     "icon_url": "https://indiacybercafe.com/wp-content/uploads/2026/02/icc-logo-bgremoved.png",
@@ -1316,7 +1341,8 @@
         "title": "Landline Bill Payment"
       }
     ],
-    "title": "Utility Bill Payment Services"
+    "title": "Utility Bill Payment Services",
+    "visibility": false
   },
   {
     "icon_url": "https://indiacybercafe.com/wp-content/uploads/2026/02/icc-logo-bgremoved.png",
@@ -1383,7 +1409,8 @@
         "title": "Municipal Grievance"
       }
     ],
-    "title": "Property, Land & Municipal Services"
+    "title": "Property, Land & Municipal Services",
+    "visibility": false
   },
   {
     "icon_url": "https://indiacybercafe.com/wp-content/uploads/2026/02/icc-logo-bgremoved.png",
@@ -1434,7 +1461,8 @@
         "title": "Contract Labour Registration Assistance"
       }
     ],
-    "title": "Labour & Worker Services"
+    "title": "Labour & Worker Services",
+    "visibility": false
   },
   {
     "icon_url": "https://indiacybercafe.com/wp-content/uploads/2026/02/icc-logo-bgremoved.png",
@@ -1489,7 +1517,8 @@
         "title": "Scheme Beneficiary Status"
       }
     ],
-    "title": "Social Welfare Schemes"
+    "title": "Social Welfare Schemes",
+    "visibility": false
   },
   {
     "icon_url": "https://indiacybercafe.com/wp-content/uploads/2026/02/icc-logo-bgremoved.png",
@@ -1540,7 +1569,8 @@
         "title": "Legal Services Authority Assistance"
       }
     ],
-    "title": "Legal & Citizen Services"
+    "title": "Legal & Citizen Services",
+    "visibility": false
   },
   {
     "icon_url": "https://indiacybercafe.com/wp-content/uploads/2026/02/icc-logo-bgremoved.png",
@@ -1587,7 +1617,8 @@
         "title": "Government ID Document Assistance"
       }
     ],
-    "title": "Travel & Other Identity Services"
+    "title": "Travel & Other Identity Services",
+    "visibility": false
   },
   {
     "icon_url": "https://indiacybercafe.com/wp-content/uploads/2026/02/icc-logo-bgremoved.png",
@@ -1654,6 +1685,7 @@
         "title": "Document Upload Assistance"
       }
     ],
-    "title": "Digital Document & Printing Services"
+    "title": "Digital Document & Printing Services",
+    "visibility": false
   }
 ]
