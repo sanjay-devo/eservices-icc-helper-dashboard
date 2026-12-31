@@ -1,0 +1,3640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Services and subservices dashboard connected to Firebase Realtime Database for managing items, links, and visibility.">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Services Manager Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* =====================================================================
+       Design tokens (color, typography, spacing, shape, elevation)
+       sourced from design.md
+       ===================================================================== */
+    :root {
+      /* Brand colors */
+      --color-primary: #FF9933;
+      --color-primary-dark: #E87516;
+      --color-navy: #000080;
+      --color-navy-light: #4B6CB7;
+
+      /* Supporting neutral colors */
+      --surface-page: #F8FAFC;
+      --surface-card: #FFFFFF;
+      --surface-muted: #F1F5F9;
+      --ink-strong: #0F172A;
+      --ink-muted: #475569;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+
+      /* Status colors */
+      --status-success: #15803D;
+      --status-success-bg: #DCFCE7;
+      --status-warning: #B45309;
+      --status-warning-bg: #FEF3C7;
+      --status-danger: #B91C1C;
+      --status-danger-bg: #FEE2E2;
+      --status-info: #0369A1;
+      --status-info-bg: #E0F2FE;
+
+      /* Radii */
+      --radius-sm: 12px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-pill: 9999px;
+
+      /* Elevation */
+      --shadow-sm: 0 1px 2px rgb(15 23 42 / 0.06);
+      --shadow-md: 0 8px 24px rgb(15 23 42 / 0.10);
+      --shadow-lg: 0 16px 40px rgb(15 23 42 / 0.14);
+
+      /* Typography */
+      --font-sans: "Poppins", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+      /* Motion */
+      --ease-fast: 160ms ease;
+      --ease-modal: 260ms cubic-bezier(0.22, 1, 0.36, 1);
+
+      /* Layout */
+      --container-max: 1200px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-family: var(--font-sans);
+      background: var(--surface-page);
+      color: var(--ink-strong);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background: var(--surface-page);
+      color: var(--ink-strong);
+      letter-spacing: 0;
+    }
+
+    /* Screen-reader-only helper */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Skip link */
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 8px;
+      z-index: 1000;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--color-navy);
+      color: #FFFFFF;
+      font-weight: 600;
+      font-size: 14px;
+      text-decoration: none;
+    }
+
+    .skip-link:focus {
+      left: 16px;
+      outline: 3px solid var(--color-primary);
+      outline-offset: 2px;
+    }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--color-navy-light);
+      outline-offset: 2px;
+    }
+
+    /* Typography defaults */
+    h1, h2, h3, h4, p {
+      margin: 0;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+      letter-spacing: 0;
+      color: inherit;
+    }
+
+    a {
+      color: var(--color-navy);
+    }
+
+    /* =====================================================================
+       Top Navbar
+       ===================================================================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--surface-card);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .navbar-inner {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-sm);
+      background: var(--color-navy);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 4px;
+      background: var(--color-primary);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 18px;
+      line-height: 24px;
+      font-weight: 700;
+      color: var(--color-navy);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      line-height: 16px;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Connection badge */
+    .conn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 11px;
+      line-height: 16px;
+      font-weight: 600;
+      text-transform: uppercase;
+      background: var(--surface-muted);
+      color: var(--ink-muted);
+      border: 1px solid var(--border);
+    }
+
+    .conn-pill .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+      flex-shrink: 0;
+    }
+
+    .conn-pill.connected {
+      background: var(--status-success-bg);
+      color: var(--status-success);
+      border-color: rgb(21 128 61 / 0.22);
+    }
+
+    .conn-pill.syncing {
+      background: var(--status-info-bg);
+      color: var(--status-info);
+      border-color: rgb(3 105 161 / 0.22);
+    }
+
+    .conn-pill.error {
+      background: var(--status-danger-bg);
+      color: var(--status-danger);
+      border-color: rgb(185 28 28 / 0.22);
+    }
+
+    /* =====================================================================
+       Buttons
+       ===================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color var(--ease-fast), border-color var(--ease-fast), color var(--ease-fast), box-shadow var(--ease-fast);
+      background: transparent;
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    /* Primary: saffron with strong dark text for WCAG AA contrast */
+    .btn-primary {
+      background: var(--color-primary);
+      color: var(--ink-strong);
+      border-color: rgb(15 23 42 / 0.08);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--color-primary-dark);
+      box-shadow: var(--shadow-md);
+    }
+
+    .btn-primary:active:not(:disabled) {
+      background: var(--color-primary-dark);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Secondary: navy outline */
+    .btn-secondary {
+      background: var(--surface-card);
+      color: var(--color-navy);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-muted);
+      border-color: var(--color-navy-light);
+    }
+
+    /* Tertiary: text-only */
+    .btn-tertiary {
+      background: transparent;
+      color: var(--ink-muted);
+      border-color: transparent;
+      padding: 0 12px;
+    }
+
+    .btn-tertiary:hover:not(:disabled) {
+      background: var(--surface-muted);
+      color: var(--ink-strong);
+    }
+
+    /* Destructive */
+    .btn-danger {
+      background: var(--status-danger);
+      color: #FFFFFF;
+      border-color: var(--status-danger);
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: #991B1B;
+      border-color: #991B1B;
+    }
+
+    .btn-danger-outline {
+      background: var(--surface-card);
+      color: var(--status-danger);
+      border-color: rgb(185 28 28 / 0.35);
+    }
+
+    .btn-danger-outline:hover:not(:disabled) {
+      background: var(--status-danger-bg);
+      border-color: var(--status-danger);
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 0 12px;
+      font-size: 13px;
+    }
+
+    .btn-icon {
+      width: 40px;
+      height: 40px;
+      min-height: 40px;
+      padding: 0;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color var(--ease-fast), color var(--ease-fast), border-color var(--ease-fast);
+    }
+
+    .btn-icon:hover:not(:disabled) {
+      background: var(--surface-muted);
+      color: var(--ink-strong);
+      border-color: var(--border);
+    }
+
+    .btn-icon.danger:hover:not(:disabled) {
+      background: var(--status-danger-bg);
+      color: var(--status-danger);
+      border-color: rgb(185 28 28 / 0.25);
+    }
+
+    .btn-icon svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    /* =====================================================================
+       Main Container & Banners
+       ===================================================================== */
+    .container {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .alert-banner {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid;
+      font-size: 14px;
+      line-height: 20px;
+    }
+
+    .alert-banner[hidden] {
+      display: none;
+    }
+
+    .alert-banner.error {
+      background: var(--status-danger-bg);
+      color: var(--status-danger);
+      border-color: rgb(185 28 28 / 0.28);
+    }
+
+    .alert-banner.warning {
+      background: var(--status-warning-bg);
+      color: var(--status-warning);
+      border-color: rgb(180 83 9 / 0.28);
+    }
+
+    .alert-banner-body {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .alert-banner-title {
+      font-weight: 600;
+    }
+
+    /* =====================================================================
+       Summary Metrics Row
+       ===================================================================== */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .metric-card {
+      background: var(--surface-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .metric-label {
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .metric-value {
+      font-size: 28px;
+      line-height: 36px;
+      font-weight: 700;
+      color: var(--color-navy);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .metric-note {
+      font-size: 12px;
+      line-height: 16px;
+      color: var(--ink-muted);
+    }
+
+    /* =====================================================================
+       Workspace Layout (Master-Detail)
+       ===================================================================== */
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--surface-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      min-width: 0;
+    }
+
+    .panel-header {
+      padding: 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .panel-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .panel-title {
+      font-size: 18px;
+      line-height: 26px;
+      font-weight: 700;
+      color: var(--color-navy);
+    }
+
+    .panel-count {
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      background: var(--surface-muted);
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Search & Inputs */
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: 100%;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 12px;
+      width: 18px;
+      height: 18px;
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+
+    .input, .select, .textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-muted);
+      color: var(--ink-strong);
+      font-size: 14px;
+      line-height: 20px;
+      transition: background-color var(--ease-fast), border-color var(--ease-fast), box-shadow var(--ease-fast);
+    }
+
+    .input:focus, .select:focus, .textarea:focus {
+      background: var(--surface-card);
+      border-color: var(--color-navy-light);
+      outline: 3px solid rgb(75 108 183 / 0.25);
+      outline-offset: 0;
+    }
+
+    .search-box .input {
+      padding-left: 38px;
+      padding-right: 38px;
+    }
+
+    .search-box .input::-webkit-search-cancel-button,
+    .search-box .input::-webkit-search-decoration {
+      -webkit-appearance: none;
+      appearance: none;
+      display: none;
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 6px;
+      width: 30px;
+      height: 30px;
+      border-radius: var(--radius-pill);
+      border: 0;
+      background: transparent;
+      color: var(--ink-muted);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    .search-clear:hover {
+      background: var(--border);
+      color: var(--ink-strong);
+    }
+
+    .search-clear[hidden] {
+      display: none;
+    }
+
+    /* Filter Pills */
+    .filter-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-btn {
+      min-height: 34px;
+      padding: 0 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-card);
+      color: var(--ink-muted);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--ease-fast), color var(--ease-fast), border-color var(--ease-fast);
+    }
+
+    .pill-btn:hover {
+      border-color: var(--color-navy-light);
+      color: var(--color-navy);
+    }
+
+    .pill-btn[aria-pressed="true"] {
+      background: var(--color-navy);
+      color: #FFFFFF;
+      border-color: var(--color-navy);
+    }
+
+    /* =====================================================================
+       Accessible Toggle Switch
+       Uses native <input type="checkbox" switch> with CSS switch track
+       styling for cross-browser consistency and full keyboard/SR support.
+       ===================================================================== */
+    .switch-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      min-height: 36px;
+      user-select: none;
+    }
+
+    .switch-input {
+      appearance: none;
+      -webkit-appearance: none;
+      position: relative;
+      width: 44px;
+      height: 24px;
+      margin: 0;
+      flex-shrink: 0;
+      border-radius: var(--radius-pill);
+      background: var(--border-strong);
+      border: 1px solid rgb(15 23 42 / 0.12);
+      cursor: pointer;
+      transition: background-color var(--ease-fast), border-color var(--ease-fast);
+      accent-color: var(--status-success);
+    }
+
+    .switch-input::before {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      box-shadow: 0 1px 2px rgb(15 23 42 / 0.25);
+      transition: transform var(--ease-fast);
+    }
+
+    .switch-input:checked {
+      background: var(--status-success);
+      border-color: var(--status-success);
+    }
+
+    .switch-input:checked::before {
+      transform: translateX(20px);
+    }
+
+    .switch-input:disabled {
+      opacity: 0.5;
+      cursor: wait;
+    }
+
+    .switch-input:focus-visible {
+      outline: 3px solid var(--color-navy-light);
+      outline-offset: 2px;
+    }
+
+    .switch-text {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      min-width: 50px;
+    }
+
+    .switch-input:checked + .switch-text {
+      color: var(--status-success);
+    }
+
+    /* =====================================================================
+       Status Badges
+       ===================================================================== */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 11px;
+      line-height: 16px;
+      font-weight: 600;
+      text-transform: uppercase;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+
+    .badge svg {
+      width: 12px;
+      height: 12px;
+      flex-shrink: 0;
+    }
+
+    .badge-visible {
+      background: var(--status-success-bg);
+      color: var(--status-success);
+      border-color: rgb(21 128 61 / 0.22);
+    }
+
+    .badge-hidden {
+      background: var(--surface-muted);
+      color: var(--ink-muted);
+      border-color: var(--border-strong);
+    }
+
+    .badge-id {
+      background: var(--status-info-bg);
+      color: var(--status-info);
+      border-color: rgb(3 105 161 / 0.2);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .badge-keyword {
+      background: var(--surface-muted);
+      color: var(--ink-muted);
+      border-color: var(--border);
+      text-transform: none;
+      font-weight: 500;
+    }
+
+    /* =====================================================================
+       Services Sidebar List
+       ===================================================================== */
+    .services-list {
+      list-style: none;
+      margin: 0;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 620px;
+      overflow-y: auto;
+    }
+
+    .service-row {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-card);
+      transition: background-color var(--ease-fast), border-color var(--ease-fast), box-shadow var(--ease-fast);
+      position: relative;
+    }
+
+    .service-row:hover {
+      background: var(--surface-page);
+      border-color: var(--border-strong);
+    }
+
+    .service-row.active {
+      background: rgb(0 0 128 / 0.04);
+      border-color: var(--color-navy);
+      box-shadow: inset 4px 0 0 var(--color-primary);
+    }
+
+    .service-row.is-hidden-state .service-name {
+      color: var(--ink-muted);
+    }
+
+    .service-select-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      text-align: left;
+      cursor: pointer;
+      min-width: 0;
+    }
+
+    .service-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      color: var(--color-navy);
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      font-weight: 700;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .service-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .service-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .service-name {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 600;
+      color: var(--ink-strong);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+    }
+
+    .service-meta {
+      font-size: 12px;
+      line-height: 16px;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .service-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    .row-icon-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* =====================================================================
+       Selected Service Detail Panel
+       ===================================================================== */
+    .detail-header {
+      padding: 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .detail-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .detail-identity {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+      flex: 1 1 260px;
+    }
+
+    .detail-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      color: var(--color-navy);
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      font-weight: 700;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .detail-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .detail-heading-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .detail-title {
+      font-size: 22px;
+      line-height: 28px;
+      font-weight: 700;
+      color: var(--color-navy);
+      word-break: break-word;
+    }
+
+    .detail-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .detail-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .detail-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .detail-toolbar .search-box {
+      flex: 1 1 220px;
+      max-width: 360px;
+    }
+
+    .toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .bulk-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: nowrap;
+    }
+
+    /* =====================================================================
+       Responsive Data Table (container-query stacked layout on narrow views)
+       ===================================================================== */
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      container-type: inline-size;
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      text-align: left;
+      font-size: 14px;
+      line-height: 20px;
+      --label-1: "ID";
+      --label-2: "Subservice";
+      --label-3: "Link";
+      --label-4: "Visibility";
+      --label-5: "Actions";
+    }
+
+    table.data-table thead {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 2;
+      background: var(--surface-page);
+    }
+
+    table.data-table th {
+      padding: 12px 16px;
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    table.data-table td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    table.data-table tbody tr:last-child td,
+    table.data-table tbody tr:last-child th {
+      border-bottom: 0;
+    }
+
+    table.data-table tbody tr:hover {
+      background: var(--surface-page);
+    }
+
+    table.data-table tbody th {
+      font-weight: 600;
+      color: var(--ink-strong);
+      border-bottom: 1px solid var(--border);
+      background: transparent;
+      white-space: normal;
+      text-transform: none;
+      font-size: 14px;
+      line-height: 20px;
+      padding: 14px 16px;
+      vertical-align: middle;
+    }
+
+    .col-id {
+      width: 68px;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-muted);
+      font-weight: 600;
+      font-size: 13px;
+    }
+
+    .col-actions {
+      width: 110px;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .subservice-title-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 180px;
+    }
+
+    .subservice-title-cell.is-hidden-state .subservice-name {
+      color: var(--ink-muted);
+    }
+
+    .subservice-keywords {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .link-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-card);
+      color: var(--color-navy);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      max-width: 220px;
+      transition: background-color var(--ease-fast), border-color var(--ease-fast);
+    }
+
+    .link-chip:hover {
+      background: var(--status-info-bg);
+      border-color: var(--status-info);
+    }
+
+    .link-chip span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .link-chip svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    .no-link {
+      color: var(--ink-muted);
+      font-size: 13px;
+    }
+
+    /* Stacked card layout for narrow containers */
+    @container (width < 640px) {
+      table.data-table,
+      table.data-table thead,
+      table.data-table tbody,
+      table.data-table tr,
+      table.data-table th,
+      table.data-table td {
+        display: block;
+      }
+
+      table.data-table thead {
+        display: none;
+      }
+
+      table.data-table tbody {
+        padding: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      table.data-table tbody tr {
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        background: var(--surface-card);
+        overflow: hidden;
+      }
+
+      table.data-table tbody th,
+      table.data-table tbody td {
+        padding: 10px 14px;
+        border-bottom: 1px solid var(--border);
+        width: auto;
+        text-align: left;
+      }
+
+      table.data-table tbody th {
+        background: var(--surface-page);
+      }
+
+      table.data-table tbody td:last-child {
+        border-bottom: 0;
+      }
+
+      table.data-table tbody td::before {
+        display: block;
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        color: var(--ink-muted);
+        margin-bottom: 4px;
+      }
+
+      table.data-table tbody td:nth-child(1)::before { content: var(--label-1); }
+      table.data-table tbody td:nth-child(3)::before { content: var(--label-3); }
+      table.data-table tbody td:nth-child(4)::before { content: var(--label-4); }
+      table.data-table tbody td:nth-child(5)::before { content: var(--label-5); }
+
+      table.data-table tbody td:nth-child(5) .row-icon-actions {
+        width: 100%;
+        justify-content: flex-start;
+      }
+    }
+
+    /* =====================================================================
+       Empty & Loading States
+       ===================================================================== */
+    .state-box {
+      padding: 40px 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      color: var(--ink-muted);
+    }
+
+    .state-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-md);
+      background: var(--surface-muted);
+      color: var(--color-navy);
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--border);
+    }
+
+    .state-title {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 600;
+      color: var(--ink-strong);
+    }
+
+    .state-desc {
+      font-size: 14px;
+      line-height: 20px;
+      max-width: 420px;
+    }
+
+    .skeleton-list {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .skeleton-line {
+      height: 62px;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(90deg, var(--surface-muted) 25%, #E8EEF5 50%, var(--surface-muted) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s ease-in-out infinite;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    /* =====================================================================
+       Native <dialog> Modals
+       ===================================================================== */
+    dialog {
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: var(--surface-card);
+      color: var(--ink-strong);
+      box-shadow: var(--shadow-lg);
+      width: min(520px, calc(100vw - 24px));
+      max-height: calc(100dvh - 32px);
+      overflow: auto;
+    }
+
+    dialog[open] {
+      display: flex;
+      flex-direction: column;
+    }
+
+    dialog:modal {
+      overscroll-behavior: contain;
+    }
+
+    dialog::backdrop {
+      background: rgb(15 23 42 / 0.5);
+      backdrop-filter: blur(2px);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      dialog[open] {
+        animation: modalIn var(--ease-modal);
+      }
+      @keyframes modalIn {
+        from { opacity: 0; transform: translateY(10px) scale(0.985); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
+      }
+    }
+
+    .modal-header {
+      padding: 20px 24px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-title {
+      font-size: 20px;
+      line-height: 28px;
+      font-weight: 700;
+      color: var(--color-navy);
+    }
+
+    .modal-body {
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .modal-footer {
+      padding: 16px 24px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-page);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Form Fields */
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      font-size: 13px;
+      line-height: 18px;
+      font-weight: 600;
+      color: var(--ink-strong);
+    }
+
+    .field-label .req {
+      color: var(--status-danger);
+      margin-left: 2px;
+    }
+
+    .field-help {
+      font-size: 12px;
+      line-height: 16px;
+      color: var(--ink-muted);
+    }
+
+    .field-error {
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 500;
+      color: var(--status-danger);
+    }
+
+    .field-error[hidden] {
+      display: none;
+    }
+
+    .icon-preview-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .icon-preview-box {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      color: var(--color-navy);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .icon-preview-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .toggle-field {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-page);
+    }
+
+    .toggle-field-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .toggle-field-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-strong);
+    }
+
+    .toggle-field-desc {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .settings-divider {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 4px 0;
+    }
+
+    /* Danger callout in delete dialog */
+    .danger-note {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--status-danger-bg);
+      color: var(--status-danger);
+      border: 1px solid rgb(185 28 28 / 0.25);
+      font-size: 14px;
+      line-height: 20px;
+    }
+
+    /* =====================================================================
+       Toast Notification Region
+       ===================================================================== */
+    .toast-region {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: min(380px, calc(100vw - 32px));
+      pointer-events: none;
+    }
+
+    .toast-item {
+      pointer-events: auto;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-card);
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--color-navy);
+      box-shadow: var(--shadow-md);
+      font-size: 13px;
+      line-height: 18px;
+      color: var(--ink-strong);
+      position: static;
+      margin: 0;
+    }
+
+    .toast-item.success { border-left-color: var(--status-success); }
+    .toast-item.error { border-left-color: var(--status-danger); }
+    .toast-item.warning { border-left-color: var(--status-warning); }
+
+    .toast-close {
+      border: 0;
+      background: transparent;
+      color: var(--ink-muted);
+      cursor: pointer;
+      padding: 2px;
+      border-radius: 6px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .toast-close:hover {
+      background: var(--surface-muted);
+      color: var(--ink-strong);
+    }
+
+    /* Popover fallback */
+    @supports not selector(:popover-open) {
+      [popover]:not(.\:popover-open) {
+        display: none;
+      }
+    }
+
+    /* =====================================================================
+       Responsive Breakpoints
+       ===================================================================== */
+    @media (min-width: 640px) {
+      .navbar-inner {
+        padding: 14px 24px;
+      }
+      .container {
+        padding: 24px 24px 56px;
+      }
+      .metrics-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+      }
+      .panel-header {
+        padding: 18px 20px;
+      }
+    }
+
+    @media (min-width: 960px) {
+      .navbar-inner {
+        padding: 14px 32px;
+      }
+      .container {
+        padding: 24px 32px 64px;
+      }
+      .workspace {
+        grid-template-columns: 350px minmax(0, 1fr);
+        gap: 24px;
+      }
+      .services-panel {
+        position: sticky;
+        top: 84px;
+      }
+      .services-list {
+        max-height: calc(100dvh - 280px);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="navbar">
+    <div class="navbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+            <path d="M14 17.5h7M17.5 14v7"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1 class="brand-title">Services Manager</h1>
+          <div class="brand-sub">
+            <span id="connPill" class="conn-pill syncing" role="status" aria-live="polite">
+              <span class="dot" aria-hidden="true"></span>
+              <span id="connText">Connecting</span>
+            </span>
+            <span id="lastSyncedText"></span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="nav-actions" aria-label="Dashboard actions">
+        <button id="refreshBtn" type="button" class="btn btn-secondary btn-sm" title="Reload from Firebase database">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
+            <polyline points="21 3 21 9 15 9"/>
+          </svg>
+          <span>Refresh</span>
+        </button>
+        <button id="exportBtn" type="button" class="btn btn-secondary btn-sm" title="Download categories JSON backup">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span>Export</span>
+        </button>
+        <button id="settingsBtn" type="button" class="btn-icon" aria-label="Database settings" title="Database settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </button>
+        <button id="addServiceTopBtn" type="button" class="btn btn-primary btn-sm">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+            <line x1="12" y1="5" x2="12" y2="19"/>
+            <line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+          <span>Add Service</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <!-- Persistent Error / Notice Banner -->
+    <div id="errorBanner" class="alert-banner error" role="alert" hidden>
+      <div class="alert-banner-body">
+        <strong id="errorBannerTitle" class="alert-banner-title">Database connection failed</strong>
+        <span id="errorBannerDesc"></span>
+      </div>
+      <button id="errorRetryBtn" type="button" class="btn btn-secondary btn-sm">Retry</button>
+    </div>
+
+    <!-- Summary Metrics -->
+    <section aria-label="Database summary" class="metrics-grid">
+      <div class="metric-card">
+        <span class="metric-label">Total Services</span>
+        <span id="statTotalServices" class="metric-value">—</span>
+        <span id="statServicesNote" class="metric-note">Loading…</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label">Visible Services</span>
+        <span id="statVisibleServices" class="metric-value">—</span>
+        <span id="statHiddenServicesNote" class="metric-note">Active in app</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label">Total Subservices</span>
+        <span id="statTotalItems" class="metric-value">—</span>
+        <span id="statItemsNote" class="metric-note">Across all services</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label">Visible Subservices</span>
+        <span id="statVisibleItems" class="metric-value">—</span>
+        <span id="statHiddenItemsNote" class="metric-note">Active in app</span>
+      </div>
+    </section>
+
+    <!-- Two-Column Workspace -->
+    <div class="workspace">
+      <!-- Left: Services List -->
+      <aside class="panel services-panel" aria-labelledby="servicesHeading">
+        <div class="panel-header">
+          <div class="panel-title-row">
+            <h2 id="servicesHeading" class="panel-title">Services</h2>
+            <span id="serviceFilteredCount" class="panel-count">0</span>
+          </div>
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <label for="serviceSearch" class="sr-only">Search services</label>
+            <input id="serviceSearch" type="search" class="input" placeholder="Search services…" autocomplete="off">
+            <button id="serviceSearchClear" type="button" class="search-clear" aria-label="Clear service search" hidden>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+              </svg>
+            </button>
+          </div>
+          <div class="filter-pills" role="group" aria-label="Filter services by visibility">
+            <button type="button" class="pill-btn" data-service-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="pill-btn" data-service-filter="visible" aria-pressed="false">Visible</button>
+            <button type="button" class="pill-btn" data-service-filter="hidden" aria-pressed="false">Hidden</button>
+          </div>
+        </div>
+
+        <div id="servicesContainer">
+          <div class="skeleton-list" aria-hidden="true">
+            <div class="skeleton-line"></div>
+            <div class="skeleton-line"></div>
+            <div class="skeleton-line"></div>
+            <div class="skeleton-line"></div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Right: Selected Service & Subservices -->
+      <section class="panel" aria-labelledby="detailTitle">
+        <div id="detailPanelContent">
+          <div class="state-box">
+            <div class="state-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                <path d="M2 17l10 5 10-5"/>
+                <path d="M2 12l10 5 10-5"/>
+              </svg>
+            </div>
+            <h2 id="detailTitle" class="state-title">Loading services…</h2>
+            <p class="state-desc">Fetching categories and subservices from your Firebase Realtime Database.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Accessible Live Region fallback for announcements -->
+  <p class="sr-only">Dashboard status notifications</p>
+  <div id="liveRegion" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+  <div id="toastRegion" class="toast-region" role="region" aria-label="Notifications"></div>
+
+  <!-- Service Add/Edit Modal -->
+  <dialog id="serviceDialog" closedby="any" aria-labelledby="serviceDialogTitle">
+    <form id="serviceForm" novalidate>
+      <div class="modal-header">
+        <h1 id="serviceDialogTitle" class="modal-title">Add Service</h1>
+        <button type="button" class="btn-icon" data-close-dialog="serviceDialog" aria-label="Close dialog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="field">
+          <label for="serviceTitleInput" class="field-label">Service title <span class="req">*</span></label>
+          <input id="serviceTitleInput" name="title" type="text" class="input" placeholder="e.g. Aadhaar Services" required maxlength="120" autofocus>
+          <span id="serviceTitleError" class="field-error" hidden></span>
+        </div>
+
+        <div class="field">
+          <label for="serviceIconInput" class="field-label">Icon URL</label>
+          <div class="icon-preview-row">
+            <div id="serviceIconPreview" class="icon-preview-box" aria-hidden="true">S</div>
+            <input id="serviceIconInput" name="icon_url" type="url" class="input" placeholder="https://example.com/icon.png">
+          </div>
+          <span class="field-help">Optional direct image URL (http or https). Leave blank to show initials.</span>
+          <span id="serviceIconError" class="field-error" hidden></span>
+        </div>
+
+        <div class="toggle-field">
+          <div class="toggle-field-copy">
+            <label for="serviceVisibilityInput" class="toggle-field-title">Visible in app</label>
+            <span class="toggle-field-desc">When hidden, this service and its subservices won't appear to users.</span>
+          </div>
+          <label class="switch-wrap">
+            <input id="serviceVisibilityInput" name="visibility" type="checkbox" switch class="switch-input" checked>
+            <span class="switch-text" id="serviceVisibilityLabel">Visible</span>
+          </label>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-dialog="serviceDialog">Cancel</button>
+        <button id="serviceSubmitBtn" type="submit" class="btn btn-primary">Save Service</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Subservice Add/Edit Modal -->
+  <dialog id="itemDialog" closedby="any" aria-labelledby="itemDialogTitle">
+    <form id="itemForm" novalidate>
+      <div class="modal-header">
+        <h1 id="itemDialogTitle" class="modal-title">Add Subservice</h1>
+        <button type="button" class="btn-icon" data-close-dialog="itemDialog" aria-label="Close dialog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="field">
+          <label for="itemCategorySelect" class="field-label">Parent service <span class="req">*</span></label>
+          <select id="itemCategorySelect" name="categoryKey" class="select" required></select>
+        </div>
+
+        <div class="field">
+          <label for="itemTitleInput" class="field-label">Subservice title <span class="req">*</span></label>
+          <input id="itemTitleInput" name="title" type="text" class="input" placeholder="e.g. How to Download Aadhaar Card" required maxlength="160" autofocus>
+          <span id="itemTitleError" class="field-error" hidden></span>
+        </div>
+
+        <div class="field">
+          <label for="itemUrlInput" class="field-label">PDF / Service link</label>
+          <input id="itemUrlInput" name="pdf_url" type="url" class="input" placeholder="https://drive.google.com/uc?export=download&amp;id=...">
+          <span class="field-help">Optional direct link stored as <code>pdf_url</code> in Firebase.</span>
+          <span id="itemUrlError" class="field-error" hidden></span>
+        </div>
+
+        <div class="field">
+          <label for="itemKeywordsInput" class="field-label">Keywords</label>
+          <input id="itemKeywordsInput" name="keywords" type="text" class="input" placeholder="e.g. download, uidai, pdf">
+          <span class="field-help">Optional comma-separated search tags.</span>
+        </div>
+
+        <div class="toggle-field">
+          <div class="toggle-field-copy">
+            <label for="itemVisibilityInput" class="toggle-field-title">Visible in app</label>
+            <span class="toggle-field-desc">Control whether this subservice is shown under its parent service.</span>
+          </div>
+          <label class="switch-wrap">
+            <input id="itemVisibilityInput" name="visibility" type="checkbox" switch class="switch-input" checked>
+            <span class="switch-text" id="itemVisibilityLabel">Visible</span>
+          </label>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-dialog="itemDialog">Cancel</button>
+        <button id="itemSubmitBtn" type="submit" class="btn btn-primary">Save Subservice</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Delete Confirmation Modal -->
+  <dialog id="confirmDialog" closedby="any" aria-labelledby="confirmDialogTitle">
+    <form method="dialog" id="confirmForm">
+      <div class="modal-header">
+        <h1 id="confirmDialogTitle" class="modal-title">Confirm deletion</h1>
+        <button type="submit" value="cancel" class="btn-icon" aria-label="Close dialog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p id="confirmMessage" class="danger-note"></p>
+      </div>
+      <div class="modal-footer">
+        <button type="submit" value="cancel" class="btn btn-secondary" autofocus>Cancel</button>
+        <button id="confirmDeleteBtn" type="submit" value="confirm" class="btn btn-danger">Delete permanently</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Database Settings & Import Modal -->
+  <dialog id="settingsDialog" closedby="any" aria-labelledby="settingsDialogTitle">
+    <form id="settingsForm" novalidate>
+      <div class="modal-header">
+        <h1 id="settingsDialogTitle" class="modal-title">Database settings</h1>
+        <button type="button" class="btn-icon" data-close-dialog="settingsDialog" aria-label="Close dialog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="field">
+          <label for="dbUrlInput" class="field-label">Firebase Realtime Database URL <span class="req">*</span></label>
+          <input id="dbUrlInput" type="url" class="input" required placeholder="https://your-project-default-rtdb.firebaseio.com">
+          <span class="field-help">Updates read and write directly to <code>/categories</code> in this database.</span>
+          <span id="dbUrlError" class="field-error" hidden></span>
+        </div>
+
+        <div class="field">
+          <label for="dbAuthInput" class="field-label">Auth token / secret (optional)</label>
+          <input id="dbAuthInput" type="password" class="input" placeholder="Leave blank if database rules allow public access" autocomplete="off">
+          <span class="field-help">Stored only in this browser tab's <code>sessionStorage</code>. Sent as <code>?auth=</code> query parameter.</span>
+        </div>
+
+        <div class="toggle-field">
+          <div class="toggle-field-copy">
+            <label for="bumpVersionInput" class="toggle-field-title">Auto-update categories version</label>
+            <span class="toggle-field-desc">Updates <code>/config/categories_version</code> on changes so cached apps refresh.</span>
+          </div>
+          <label class="switch-wrap">
+            <input id="bumpVersionInput" type="checkbox" switch class="switch-input" checked>
+            <span class="switch-text" id="bumpVersionLabel">On</span>
+          </label>
+        </div>
+
+        <hr class="settings-divider">
+
+        <div class="field">
+          <label for="importJsonInput" class="field-label">Restore / Import JSON backup</label>
+          <input id="importJsonInput" type="file" accept=".json,application/json" class="input">
+          <span class="field-help">Replaces <code>/categories</code> in Firebase after confirmation. Export a backup first!</span>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="resetSettingsBtn" class="btn btn-tertiary">Reset defaults</button>
+        <button type="button" class="btn btn-secondary" data-close-dialog="settingsDialog">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save &amp; Reconnect</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const DEFAULT_DB_URL = "https://eservices-icc-helper-app-default-rtdb.firebaseio.com";
+      const STORAGE_KEYS = {
+        dbUrl: "svc_mgr_db_url",
+        bumpVersion: "svc_mgr_bump_version",
+        authToken: "svc_mgr_auth_token" // sessionStorage only
+      };
+
+      const state = {
+        dbUrl: normalizeDbUrl(localStorage.getItem(STORAGE_KEYS.dbUrl) || DEFAULT_DB_URL),
+        authToken: sessionStorage.getItem(STORAGE_KEYS.authToken) || "",
+        bumpVersion: localStorage.getItem(STORAGE_KEYS.bumpVersion) !== "false",
+        categories: {}, // { [key: string]: { title, icon_url, visibility, items: { [itemKey: string]: { title, pdf_url, visibility, keywords? } } } }
+        selectedKey: null,
+        serviceSearch: "",
+        serviceFilter: "all", // all | visible | hidden
+        itemSearch: "",
+        itemFilter: "all", // all | visible | hidden
+        loading: true,
+        error: null,
+        busyIds: new Set(),
+        lastSynced: null,
+        editingServiceKey: null,
+        editingItem: null, // { catKey, itemKey }
+        pendingConfirm: null
+      };
+
+      // Cache DOM references
+      const el = {
+        connPill: document.getElementById("connPill"),
+        connText: document.getElementById("connText"),
+        lastSyncedText: document.getElementById("lastSyncedText"),
+        refreshBtn: document.getElementById("refreshBtn"),
+        exportBtn: document.getElementById("exportBtn"),
+        settingsBtn: document.getElementById("settingsBtn"),
+        addServiceTopBtn: document.getElementById("addServiceTopBtn"),
+        errorBanner: document.getElementById("errorBanner"),
+        errorBannerTitle: document.getElementById("errorBannerTitle"),
+        errorBannerDesc: document.getElementById("errorBannerDesc"),
+        errorRetryBtn: document.getElementById("errorRetryBtn"),
+        statTotalServices: document.getElementById("statTotalServices"),
+        statServicesNote: document.getElementById("statServicesNote"),
+        statVisibleServices: document.getElementById("statVisibleServices"),
+        statHiddenServicesNote: document.getElementById("statHiddenServicesNote"),
+        statTotalItems: document.getElementById("statTotalItems"),
+        statItemsNote: document.getElementById("statItemsNote"),
+        statVisibleItems: document.getElementById("statVisibleItems"),
+        statHiddenItemsNote: document.getElementById("statHiddenItemsNote"),
+        serviceFilteredCount: document.getElementById("serviceFilteredCount"),
+        serviceSearch: document.getElementById("serviceSearch"),
+        serviceSearchClear: document.getElementById("serviceSearchClear"),
+        servicesContainer: document.getElementById("servicesContainer"),
+        detailPanelContent: document.getElementById("detailPanelContent"),
+        liveRegion: document.getElementById("liveRegion"),
+        toastRegion: document.getElementById("toastRegion"),
+        // Service dialog
+        serviceDialog: document.getElementById("serviceDialog"),
+        serviceDialogTitle: document.getElementById("serviceDialogTitle"),
+        serviceForm: document.getElementById("serviceForm"),
+        serviceTitleInput: document.getElementById("serviceTitleInput"),
+        serviceTitleError: document.getElementById("serviceTitleError"),
+        serviceIconInput: document.getElementById("serviceIconInput"),
+        serviceIconPreview: document.getElementById("serviceIconPreview"),
+        serviceIconError: document.getElementById("serviceIconError"),
+        serviceVisibilityInput: document.getElementById("serviceVisibilityInput"),
+        serviceVisibilityLabel: document.getElementById("serviceVisibilityLabel"),
+        serviceSubmitBtn: document.getElementById("serviceSubmitBtn"),
+        // Item dialog
+        itemDialog: document.getElementById("itemDialog"),
+        itemDialogTitle: document.getElementById("itemDialogTitle"),
+        itemForm: document.getElementById("itemForm"),
+        itemCategorySelect: document.getElementById("itemCategorySelect"),
+        itemTitleInput: document.getElementById("itemTitleInput"),
+        itemTitleError: document.getElementById("itemTitleError"),
+        itemUrlInput: document.getElementById("itemUrlInput"),
+        itemUrlError: document.getElementById("itemUrlError"),
+        itemKeywordsInput: document.getElementById("itemKeywordsInput"),
+        itemVisibilityInput: document.getElementById("itemVisibilityInput"),
+        itemVisibilityLabel: document.getElementById("itemVisibilityLabel"),
+        itemSubmitBtn: document.getElementById("itemSubmitBtn"),
+        // Confirm dialog
+        confirmDialog: document.getElementById("confirmDialog"),
+        confirmDialogTitle: document.getElementById("confirmDialogTitle"),
+        confirmMessage: document.getElementById("confirmMessage"),
+        confirmDeleteBtn: document.getElementById("confirmDeleteBtn"),
+        // Settings dialog
+        settingsDialog: document.getElementById("settingsDialog"),
+        settingsForm: document.getElementById("settingsForm"),
+        dbUrlInput: document.getElementById("dbUrlInput"),
+        dbUrlError: document.getElementById("dbUrlError"),
+        dbAuthInput: document.getElementById("dbAuthInput"),
+        bumpVersionInput: document.getElementById("bumpVersionInput"),
+        bumpVersionLabel: document.getElementById("bumpVersionLabel"),
+        importJsonInput: document.getElementById("importJsonInput"),
+        resetSettingsBtn: document.getElementById("resetSettingsBtn")
+      };
+
+      /* ===================================================================
+         SVG Icon helpers (safe static markup)
+         =================================================================== */
+      const ICONS = {
+        edit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>',
+        trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>',
+        plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>',
+        eye: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>',
+        eyeOff: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c6.5 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" y1="2" x2="22" y2="22"/></svg>',
+        external: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>',
+        search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>',
+        close: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',
+        folder: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>',
+        layers: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>'
+      };
+
+      /* ===================================================================
+         Utility Helpers
+         =================================================================== */
+      function normalizeDbUrl(url) {
+        return String(url || "").trim().replace(/\/+$/, "");
+      }
+
+      function isSafeHttpUrl(raw) {
+        if (!raw || typeof raw !== "string") return false;
+        try {
+          const parsed = new URL(raw.trim());
+          return parsed.protocol === "https:" || parsed.protocol === "http:";
+        } catch {
+          return false;
+        }
+      }
+
+      function parseVisibility(val) {
+        if (val === undefined || val === null) return true;
+        if (typeof val === "boolean") return val;
+        if (typeof val === "number") return val !== 0;
+        if (typeof val === "string") {
+          const lower = val.toLowerCase();
+          return lower !== "false" && lower !== "0";
+        }
+        return true;
+      }
+
+      function getInitials(title) {
+        const words = String(title || "?").trim().split(/\s+/).filter(Boolean);
+        if (words.length === 0) return "?";
+        if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
+        return (words[0][0] + words[1][0]).toUpperCase();
+      }
+
+      function compareKeys(a, b) {
+        const na = Number(a);
+        const nb = Number(b);
+        const aIsNum = /^\d+$/.test(a) && Number.isFinite(na);
+        const bIsNum = /^\d+$/.test(b) && Number.isFinite(nb);
+        if (aIsNum && bIsNum) return na - nb;
+        if (aIsNum) return -1;
+        if (bIsNum) return 1;
+        return String(a).localeCompare(String(b), undefined, { numeric: true });
+      }
+
+      function nextNumericKey(mapObj) {
+        let max = 0;
+        for (const k of Object.keys(mapObj || {})) {
+          if (/^\d+$/.test(k)) {
+            const n = Number(k);
+            if (n > max) max = n;
+          }
+        }
+        return String(max + 1);
+      }
+
+      function normalizeItemsMap(rawItems) {
+        const out = {};
+        if (!rawItems) return out;
+        if (Array.isArray(rawItems)) {
+          rawItems.forEach((val, idx) => {
+            if (val && typeof val === "object") {
+              out[String(idx)] = normalizeSingleItem(val);
+            }
+          });
+        } else if (typeof rawItems === "object") {
+          for (const [k, val] of Object.entries(rawItems)) {
+            if (val && typeof val === "object") {
+              out[String(k)] = normalizeSingleItem(val);
+            }
+          }
+        }
+        return out;
+      }
+
+      function normalizeSingleItem(val) {
+        let keywords = null;
+        if (Array.isArray(val.keywords)) {
+          keywords = val.keywords.filter((kw) => typeof kw === "string" && kw.trim()).map((kw) => kw.trim());
+        } else if (val.keywords && typeof val.keywords === "object") {
+          keywords = Object.values(val.keywords).filter((kw) => typeof kw === "string" && kw.trim()).map((kw) => kw.trim());
+        }
+        const item = {
+          title: typeof val.title === "string" ? val.title.trim() : "",
+          pdf_url: typeof val.pdf_url === "string" ? val.pdf_url.trim() : "",
+          visibility: parseVisibility(val.visibility)
+        };
+        if (keywords && keywords.length > 0) item.keywords = keywords;
+        return item;
+      }
+
+      function normalizeCategories(raw) {
+        const out = {};
+        if (!raw) return out;
+        if (Array.isArray(raw)) {
+          raw.forEach((val, idx) => {
+            if (val && typeof val === "object") {
+              out[String(idx)] = {
+                title: typeof val.title === "string" ? val.title.trim() : "",
+                icon_url: typeof val.icon_url === "string" ? val.icon_url.trim() : "",
+                visibility: parseVisibility(val.visibility),
+                items: normalizeItemsMap(val.items)
+              };
+            }
+          });
+        } else if (typeof raw === "object") {
+          for (const [k, val] of Object.entries(raw)) {
+            if (val && typeof val === "object") {
+              out[String(k)] = {
+                title: typeof val.title === "string" ? val.title.trim() : "",
+                icon_url: typeof val.icon_url === "string" ? val.icon_url.trim() : "",
+                visibility: parseVisibility(val.visibility),
+                items: normalizeItemsMap(val.items)
+              };
+            }
+          }
+        }
+        return out;
+      }
+
+      function serializeForExport(categoriesMap) {
+        // Export matching the database's 1-indexed array format when keys are numeric
+        const keys = Object.keys(categoriesMap).sort(compareKeys);
+        const allNumeric = keys.every((k) => /^\d+$/.test(k));
+        if (allNumeric) {
+          const arr = [];
+          for (const k of keys) {
+            const cat = categoriesMap[k];
+            arr[Number(k)] = {
+              title: cat.title,
+              icon_url: cat.icon_url || "",
+              visibility: cat.visibility !== false,
+              items: serializeItemsForExport(cat.items)
+            };
+          }
+          return arr;
+        }
+        const obj = {};
+        for (const k of keys) {
+          const cat = categoriesMap[k];
+          obj[k] = {
+            title: cat.title,
+            icon_url: cat.icon_url || "",
+            visibility: cat.visibility !== false,
+            items: serializeItemsForExport(cat.items)
+          };
+        }
+        return obj;
+      }
+
+      function serializeItemsForExport(itemsMap) {
+        const keys = Object.keys(itemsMap || {}).sort(compareKeys);
+        if (keys.length === 0) return null;
+        const allNumeric = keys.every((k) => /^\d+$/.test(k));
+        if (allNumeric) {
+          const arr = [];
+          for (const k of keys) {
+            const it = itemsMap[k];
+            const entry = {
+              title: it.title,
+              pdf_url: it.pdf_url || "",
+              visibility: it.visibility !== false
+            };
+            if (it.keywords && it.keywords.length > 0) entry.keywords = it.keywords;
+            arr[Number(k)] = entry;
+          }
+          return arr;
+        }
+        const obj = {};
+        for (const k of keys) {
+          const it = itemsMap[k];
+          const entry = {
+            title: it.title,
+            pdf_url: it.pdf_url || "",
+            visibility: it.visibility !== false
+          };
+          if (it.keywords && it.keywords.length > 0) entry.keywords = it.keywords;
+          obj[k] = entry;
+        }
+        return obj;
+      }
+
+      function createIconElement(url, title, className) {
+        const box = document.createElement("div");
+        box.className = className;
+        box.setAttribute("aria-hidden", "true");
+        const fallback = () => {
+          box.replaceChildren(document.createTextNode(getInitials(title)));
+        };
+        if (isSafeHttpUrl(url)) {
+          const img = document.createElement("img");
+          img.src = url.trim();
+          img.alt = "";
+          img.loading = "lazy";
+          img.addEventListener("error", fallback, { once: true });
+          box.appendChild(img);
+        } else {
+          fallback();
+        }
+        return box;
+      }
+
+      function formatLinkLabel(url) {
+        try {
+          const u = new URL(url);
+          if (u.hostname.includes("drive.google.com")) return "Drive link";
+          return u.hostname.replace(/^www\./, "");
+        } catch {
+          return "Open link";
+        }
+      }
+
+      /* ===================================================================
+         Firebase RTDB REST Client
+         =================================================================== */
+      function buildDbEndpoint(path) {
+        const cleanPath = String(path || "").replace(/^\/+/, "");
+        const base = `${state.dbUrl}/${cleanPath}.json`;
+        if (state.authToken) {
+          return `${base}?auth=${encodeURIComponent(state.authToken)}`;
+        }
+        return base;
+      }
+
+      async function fbRequest(path, method = "GET", body = undefined) {
+        const options = { method, headers: {} };
+        if (body !== undefined) {
+          options.headers["Content-Type"] = "application/json";
+          options.body = JSON.stringify(body);
+        }
+        const res = await fetch(buildDbEndpoint(path), options);
+        if (!res.ok) {
+          let detail = `${res.status} ${res.statusText}`;
+          try {
+            const errJson = await res.json();
+            if (errJson && errJson.error) detail = errJson.error;
+          } catch { /* ignore */ }
+          throw new Error(detail);
+        }
+        if (res.status === 204) return null;
+        return res.json();
+      }
+
+      async function bumpCategoriesVersion() {
+        if (!state.bumpVersion) return;
+        try {
+          await fbRequest("config/categories_version", "PUT", Math.floor(Date.now() / 1000));
+        } catch {
+          // Non-fatal: some databases may lock /config independently
+        }
+      }
+
+      /* ===================================================================
+         Status & Toast Notifications
+         =================================================================== */
+      function setConnectionStatus(status, label) {
+        el.connPill.className = `conn-pill ${status}`;
+        el.connText.textContent = label;
+        if (status === "connected" && state.lastSynced) {
+          const timeStr = state.lastSynced.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+          el.lastSyncedText.textContent = `Synced ${timeStr}`;
+        } else if (status === "syncing") {
+          el.lastSyncedText.textContent = "";
+        }
+      }
+
+      function showErrorBanner(title, desc) {
+        el.errorBannerTitle.textContent = title;
+        el.errorBannerDesc.textContent = desc;
+        el.errorBanner.hidden = false;
+      }
+
+      function hideErrorBanner() {
+        el.errorBanner.hidden = true;
+      }
+
+      function announce(message) {
+        if (typeof document.ariaNotify === "function") {
+          document.ariaNotify(message);
+        } else {
+          el.liveRegion.textContent = "";
+          requestAnimationFrame(() => {
+            el.liveRegion.textContent = message;
+          });
+        }
+      }
+
+      function showToast(message, type = "info", durationMs = 4200) {
+        // Defer toast when a modal is open to avoid unreachable background alerts
+        if (document.querySelector("dialog[open]")) {
+          announce(message);
+          return;
+        }
+        const toast = document.createElement("div");
+        toast.className = `toast-item ${type}`;
+        toast.setAttribute("popover", "manual");
+
+        const textSpan = document.createElement("span");
+        textSpan.textContent = message;
+
+        const closeBtn = document.createElement("button");
+        closeBtn.type = "button";
+        closeBtn.className = "toast-close";
+        closeBtn.setAttribute("aria-label", "Dismiss notification");
+        closeBtn.innerHTML = ICONS.close;
+
+        toast.append(textSpan, closeBtn);
+        el.toastRegion.appendChild(toast);
+
+        try {
+          if (typeof toast.showPopover === "function") toast.showPopover();
+        } catch { /* fallback to normal positioning */ }
+
+        announce(message);
+
+        let timer = null;
+        const removeToast = () => {
+          clearTimeout(timer);
+          if (toast.isConnected) {
+            try {
+              if (typeof toast.hidePopover === "function") toast.hidePopover();
+            } catch { /* ignore */ }
+            toast.remove();
+          }
+        };
+
+        closeBtn.addEventListener("click", removeToast);
+
+        const startTimer = () => {
+          if (durationMs > 0) {
+            timer = setTimeout(() => {
+              if (toast.contains(document.activeElement)) {
+                startTimer();
+                return;
+              }
+              removeToast();
+            }, durationMs);
+          }
+        };
+
+        toast.addEventListener("mouseenter", () => clearTimeout(timer));
+        toast.addEventListener("mouseleave", startTimer);
+        toast.addEventListener("focusin", () => clearTimeout(timer));
+        toast.addEventListener("focusout", startTimer);
+
+        startTimer();
+      }
+
+      /* ===================================================================
+         Data Loading & CRUD Operations
+         =================================================================== */
+      async function loadCategories({ showSuccessToast = false } = {}) {
+        state.loading = true;
+        state.error = null;
+        setConnectionStatus("syncing", "Syncing");
+        hideErrorBanner();
+        renderAll();
+
+        try {
+          const data = await fbRequest("categories", "GET");
+          state.categories = normalizeCategories(data);
+          state.loading = false;
+          state.lastSynced = new Date();
+
+          const keys = Object.keys(state.categories).sort(compareKeys);
+          if (!state.selectedKey || !state.categories[state.selectedKey]) {
+            state.selectedKey = keys[0] || null;
+          }
+
+          setConnectionStatus("connected", "Live");
+          renderAll();
+          if (showSuccessToast) {
+            showToast(`Loaded ${keys.length} services from Firebase.`, "success");
+          }
+        } catch (err) {
+          state.loading = false;
+          state.error = err.message || "Could not load categories.";
+          setConnectionStatus("error", "Error");
+          showErrorBanner(
+            "Unable to load database",
+            `Check your Firebase URL, internet connection, or database read rules. (${state.error})`
+          );
+          renderAll();
+        }
+      }
+
+      async function saveService(payload) {
+        const isEdit = state.editingServiceKey !== null;
+        const targetKey = isEdit ? state.editingServiceKey : nextNumericKey(state.categories);
+
+        el.serviceSubmitBtn.disabled = true;
+        setConnectionStatus("syncing", "Saving");
+
+        try {
+          if (isEdit) {
+            await fbRequest(`categories/${encodeURIComponent(targetKey)}`, "PATCH", {
+              title: payload.title,
+              icon_url: payload.icon_url,
+              visibility: payload.visibility
+            });
+            Object.assign(state.categories[targetKey], {
+              title: payload.title,
+              icon_url: payload.icon_url,
+              visibility: payload.visibility
+            });
+          } else {
+            await fbRequest(`categories/${encodeURIComponent(targetKey)}`, "PUT", {
+              title: payload.title,
+              icon_url: payload.icon_url,
+              visibility: payload.visibility
+            });
+            state.categories[targetKey] = {
+              title: payload.title,
+              icon_url: payload.icon_url,
+              visibility: payload.visibility,
+              items: {}
+            };
+            state.selectedKey = targetKey;
+          }
+
+          await bumpCategoriesVersion();
+          state.lastSynced = new Date();
+          setConnectionStatus("connected", "Live");
+          el.serviceDialog.close();
+          renderAll();
+          showToast(isEdit ? `Updated "${payload.title}".` : `Added service "${payload.title}".`, "success");
+        } catch (err) {
+          setConnectionStatus("error", "Error");
+          showToast(`Failed to save service: ${err.message}`, "error", 6000);
+          el.serviceTitleError.textContent = `Firebase error: ${err.message}`;
+          el.serviceTitleError.hidden = false;
+        } finally {
+          el.serviceSubmitBtn.disabled = false;
+        }
+      }
+
+      async function toggleServiceVisibility(catKey, nextVal) {
+        const cat = state.categories[catKey];
+        if (!cat) return;
+        const busyId = `cat:${catKey}`;
+        const prevVal = cat.visibility;
+
+        // Optimistic update
+        cat.visibility = nextVal;
+        state.busyIds.add(busyId);
+        setConnectionStatus("syncing", "Saving");
+        renderAll();
+
+        try {
+          await fbRequest(`categories/${encodeURIComponent(catKey)}`, "PATCH", { visibility: nextVal });
+          await bumpCategoriesVersion();
+          state.lastSynced = new Date();
+          setConnectionStatus("connected", "Live");
+          showToast(`"${cat.title}" is now ${nextVal ? "visible" : "hidden"}.`, "success", 2800);
+        } catch (err) {
+          cat.visibility = prevVal;
+          setConnectionStatus("error", "Error");
+          showToast(`Failed to update visibility: ${err.message}`, "error", 5000);
+        } finally {
+          state.busyIds.delete(busyId);
+          renderAll();
+        }
+      }
+
+      async function deleteService(catKey) {
+        const cat = state.categories[catKey];
+        if (!cat) return;
+        const title = cat.title;
+        setConnectionStatus("syncing", "Deleting");
+
+        try {
+          await fbRequest(`categories/${encodeURIComponent(catKey)}`, "DELETE");
+          delete state.categories[catKey];
+          if (state.selectedKey === catKey) {
+            const remaining = Object.keys(state.categories).sort(compareKeys);
+            state.selectedKey = remaining[0] || null;
+          }
+          await bumpCategoriesVersion();
+          state.lastSynced = new Date();
+          setConnectionStatus("connected", "Live");
+          renderAll();
+          showToast(`Deleted service "${title}".`, "success");
+        } catch (err) {
+          setConnectionStatus("error", "Error");
+          showToast(`Failed to delete service: ${err.message}`, "error", 5000);
+        }
+      }
+
+      async function saveSubservice(targetCatKey, payload) {
+        const isEdit = state.editingItem !== null;
+        const oldCatKey = isEdit ? state.editingItem.catKey : targetCatKey;
+        const moving = isEdit && oldCatKey !== targetCatKey;
+        const targetItems = state.categories[targetCatKey]?.items || {};
+        const targetItemKey = (isEdit && !moving) ? state.editingItem.itemKey : nextNumericKey(targetItems);
+
+        const record = {
+          title: payload.title,
+          pdf_url: payload.pdf_url,
+          visibility: payload.visibility,
+          keywords: payload.keywords.length > 0 ? payload.keywords : null
+        };
+
+        el.itemSubmitBtn.disabled = true;
+        setConnectionStatus("syncing", "Saving");
+
+        try {
+          if (isEdit && !moving) {
+            await fbRequest(
+              `categories/${encodeURIComponent(targetCatKey)}/items/${encodeURIComponent(targetItemKey)}`,
+              "PATCH",
+              record
+            );
+          } else {
+            const putObj = {
+              title: payload.title,
+              pdf_url: payload.pdf_url,
+              visibility: payload.visibility
+            };
+            if (payload.keywords.length > 0) putObj.keywords = payload.keywords;
+            await fbRequest(
+              `categories/${encodeURIComponent(targetCatKey)}/items/${encodeURIComponent(targetItemKey)}`,
+              "PUT",
+              putObj
+            );
+            if (moving) {
+              await fbRequest(
+                `categories/${encodeURIComponent(oldCatKey)}/items/${encodeURIComponent(state.editingItem.itemKey)}`,
+                "DELETE"
+              );
+              delete state.categories[oldCatKey].items[state.editingItem.itemKey];
+            }
+          }
+
+          if (!state.categories[targetCatKey].items) {
+            state.categories[targetCatKey].items = {};
+          }
+          const localItem = {
+            title: payload.title,
+            pdf_url: payload.pdf_url,
+            visibility: payload.visibility
+          };
+          if (payload.keywords.length > 0) localItem.keywords = payload.keywords;
+          state.categories[targetCatKey].items[targetItemKey] = localItem;
+          state.selectedKey = targetCatKey;
+
+          await bumpCategoriesVersion();
+          state.lastSynced = new Date();
+          setConnectionStatus("connected", "Live");
+          el.itemDialog.close();
+          renderAll();
+          showToast(isEdit ? `Updated "${payload.title}".` : `Added "${payload.title}".`, "success");
+        } catch (err) {
+          setConnectionStatus("error", "Error");
+          showToast(`Failed to save subservice: ${err.message}`, "error", 6000);
+          el.itemTitleError.textContent = `Firebase error: ${err.message}`;
+          el.itemTitleError.hidden = false;
+        } finally {
+          el.itemSubmitBtn.disabled = false;
+        }
+      }
+
+      async function toggleItemVisibility(catKey, itemKey, nextVal) {
+        const item = state.categories[catKey]?.items?.[itemKey];
+        if (!item) return;
+        const busyId = `item:${catKey}:${itemKey}`;
+        const prevVal = item.visibility;
+
+        item.visibility = nextVal;
+        state.busyIds.add(busyId);
+        setConnectionStatus("syncing", "Saving");
+        renderAll();
+
+        try {
+          await fbRequest(
+            `categories/${encodeURIComponent(catKey)}/items/${encodeURIComponent(itemKey)}`,
+            "PATCH",
+            { visibility: nextVal }
+          );
+          await bumpCategoriesVersion();
+          state.lastSynced = new Date();
+          setConnectionStatus("connected", "Live");
+          showToast(`"${item.title}" is now ${nextVal ? "visible" : "hidden"}.`, "success", 2600);
+        } catch (err) {
+          item.visibility = prevVal;
+          setConnectionStatus("error", "Error");
+          showToast(`Failed to update visibility: ${err.message}`, "error", 5000);
+        } finally {
+          state.busyIds.delete(busyId);
+          renderAll();
+        }
+      }
+
+      async function setAllItemsVisibility(catKey, nextVal) {
+        const cat = state.categories[catKey];
+        if (!cat || !cat.items) return;
+        const itemKeys = Object.keys(cat.items);
+        if (itemKeys.length === 0) return;
+
+        const patch = {};
+        const prevStates = {};
+        for (const k of itemKeys) {
+          prevStates[k] = cat.items[k].visibility;
+          cat.items[k].visibility = nextVal;
+          patch[`${k}/visibility`] = nextVal;
+        }
+
+        state.busyIds.add(`bulk:${catKey}`);
+        setConnectionStatus("syncing", "Saving");
+        renderAll();
+
+        try {
+          await fbRequest(`categories/${encodeURIComponent(catKey)}/items`, "PATCH", patch);
+          await bumpCategoriesVersion();
+          state.lastSynced = new Date();
+          setConnectionStatus("connected", "Live");
+          showToast(`All ${itemKeys.length} subservices set to ${nextVal ? "visible" : "hidden"}.`, "success");
+        } catch (err) {
+          for (const k of itemKeys) {
+            cat.items[k].visibility = prevStates[k];
+          }
+          setConnectionStatus("error", "Error");
+          showToast(`Bulk update failed: ${err.message}`, "error", 5000);
+        } finally {
+          state.busyIds.delete(`bulk:${catKey}`);
+          renderAll();
+        }
+      }
+
+      async function deleteSubservice(catKey, itemKey) {
+        const item = state.categories[catKey]?.items?.[itemKey];
+        if (!item) return;
+        const title = item.title;
+        setConnectionStatus("syncing", "Deleting");
+
+        try {
+          await fbRequest(
+            `categories/${encodeURIComponent(catKey)}/items/${encodeURIComponent(itemKey)}`,
+            "DELETE"
+          );
+          delete state.categories[catKey].items[itemKey];
+          await bumpCategoriesVersion();
+          state.lastSynced = new Date();
+          setConnectionStatus("connected", "Live");
+          renderAll();
+          showToast(`Deleted subservice "${title}".`, "success");
+        } catch (err) {
+          setConnectionStatus("error", "Error");
+          showToast(`Failed to delete subservice: ${err.message}`, "error", 5000);
+        }
+      }
+
+      async function importCategoriesJson(rawData) {
+        const normalized = normalizeCategories(rawData);
+        const count = Object.keys(normalized).length;
+        setConnectionStatus("syncing", "Importing");
+        try {
+          const payload = serializeForExport(normalized);
+          await fbRequest("categories", "PUT", payload);
+          await bumpCategoriesVersion();
+          state.categories = normalized;
+          const keys = Object.keys(normalized).sort(compareKeys);
+          state.selectedKey = keys[0] || null;
+          state.lastSynced = new Date();
+          setConnectionStatus("connected", "Live");
+          renderAll();
+          showToast(`Imported ${count} services to Firebase.`, "success");
+        } catch (err) {
+          setConnectionStatus("error", "Error");
+          showToast(`Import failed: ${err.message}`, "error", 6000);
+        }
+      }
+
+      /* ===================================================================
+         Rendering
+         =================================================================== */
+      function renderAll() {
+        renderStats();
+        renderServicesList();
+        renderDetailPanel();
+      }
+
+      function renderStats() {
+        if (state.loading) {
+          el.statTotalServices.textContent = "—";
+          el.statVisibleServices.textContent = "—";
+          el.statTotalItems.textContent = "—";
+          el.statVisibleItems.textContent = "—";
+          return;
+        }
+        const catKeys = Object.keys(state.categories);
+        let visCats = 0;
+        let totalItems = 0;
+        let visItems = 0;
+
+        for (const k of catKeys) {
+          const cat = state.categories[k];
+          if (cat.visibility !== false) visCats++;
+          const items = Object.values(cat.items || {});
+          totalItems += items.length;
+          for (const it of items) {
+            if (it.visibility !== false) visItems++;
+          }
+        }
+
+        const hiddenCats = catKeys.length - visCats;
+        const hiddenItems = totalItems - visItems;
+
+        el.statTotalServices.textContent = String(catKeys.length);
+        el.statServicesNote.textContent = `${hiddenCats} hidden`;
+        el.statVisibleServices.textContent = String(visCats);
+        el.statHiddenServicesNote.textContent = catKeys.length ? `${Math.round((visCats / catKeys.length) * 100)}% active` : "No services";
+        el.statTotalItems.textContent = String(totalItems);
+        el.statItemsNote.textContent = `${hiddenItems} hidden`;
+        el.statVisibleItems.textContent = String(visItems);
+        el.statHiddenItemsNote.textContent = totalItems ? `${Math.round((visItems / totalItems) * 100)}% active` : "No subservices";
+      }
+
+      function getFilteredServiceKeys() {
+        const q = state.serviceSearch.trim().toLowerCase();
+        return Object.keys(state.categories)
+          .sort(compareKeys)
+          .filter((key) => {
+            const cat = state.categories[key];
+            const isVis = cat.visibility !== false;
+            if (state.serviceFilter === "visible" && !isVis) return false;
+            if (state.serviceFilter === "hidden" && isVis) return false;
+            if (q && !cat.title.toLowerCase().includes(q) && !key.toLowerCase().includes(q)) {
+              // Also match subservice titles so users can locate parent quickly
+              const anyItemMatches = Object.values(cat.items || {}).some((it) =>
+                it.title.toLowerCase().includes(q)
+              );
+              if (!anyItemMatches) return false;
+            }
+            return true;
+          });
+      }
+
+      function renderServicesList() {
+        if (state.loading) {
+          el.serviceFilteredCount.textContent = "…";
+          el.servicesContainer.innerHTML =
+            '<div class="skeleton-list" aria-hidden="true">' +
+            '<div class="skeleton-line"></div>'.repeat(5) +
+            "</div>";
+          return;
+        }
+
+        const keys = getFilteredServiceKeys();
+        const totalKeys = Object.keys(state.categories).length;
+        el.serviceFilteredCount.textContent = keys.length === totalKeys ? String(totalKeys) : `${keys.length} / ${totalKeys}`;
+
+        if (totalKeys === 0) {
+          const box = document.createElement("div");
+          box.className = "state-box";
+          box.innerHTML = `<div class="state-icon">${ICONS.folder}</div>`;
+          const t = document.createElement("p");
+          t.className = "state-title";
+          t.textContent = state.error ? "Could not load services" : "No services yet";
+          const d = document.createElement("p");
+          d.className = "state-desc";
+          d.textContent = state.error ? "Fix the connection issue above and retry." : "Click Add Service to create your first category.";
+          box.append(t, d);
+          if (!state.error) {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "btn btn-primary btn-sm";
+            btn.innerHTML = `${ICONS.plus}<span>Add Service</span>`;
+            btn.addEventListener("click", () => openServiceDialog(null));
+            box.appendChild(btn);
+          }
+          el.servicesContainer.replaceChildren(box);
+          return;
+        }
+
+        if (keys.length === 0) {
+          const box = document.createElement("div");
+          box.className = "state-box";
+          box.innerHTML = `<div class="state-icon">${ICONS.search}</div>`;
+          const t = document.createElement("p");
+          t.className = "state-title";
+          t.textContent = "No matching services";
+          const d = document.createElement("p");
+          d.className = "state-desc";
+          d.textContent = "Try clearing your search query or switching the visibility filter.";
+          box.append(t, d);
+          el.servicesContainer.replaceChildren(box);
+          return;
+        }
+
+        const list = document.createElement("ul");
+        list.className = "services-list";
+        list.setAttribute("role", "list");
+
+        for (const key of keys) {
+          const cat = state.categories[key];
+          const isActive = key === state.selectedKey;
+          const isVis = cat.visibility !== false;
+          const itemsArr = Object.values(cat.items || {});
+          const visCount = itemsArr.filter((i) => i.visibility !== false).length;
+          const isBusy = state.busyIds.has(`cat:${key}`);
+
+          const li = document.createElement("li");
+          li.className = `service-row${isActive ? " active" : ""}${!isVis ? " is-hidden-state" : ""}`;
+
+          // Select button
+          const selectBtn = document.createElement("button");
+          selectBtn.type = "button";
+          selectBtn.className = "service-select-btn";
+          selectBtn.setAttribute("aria-current", isActive ? "true" : "false");
+          selectBtn.addEventListener("click", () => {
+            state.selectedKey = key;
+            state.itemSearch = "";
+            state.itemFilter = "all";
+            renderAll();
+          });
+
+          const icon = createIconElement(cat.icon_url, cat.title, "service-icon");
+          const info = document.createElement("div");
+          info.className = "service-info";
+
+          const name = document.createElement("span");
+          name.className = "service-name";
+          name.textContent = cat.title || "(Untitled service)";
+
+          const meta = document.createElement("span");
+          meta.className = "service-meta";
+          meta.textContent = `#${key} · ${itemsArr.length} ${itemsArr.length === 1 ? "item" : "items"} (${visCount} visible)`;
+
+          info.append(name, meta);
+          selectBtn.append(icon, info);
+
+          // Controls row (Visibility switch + Edit + Delete)
+          const controls = document.createElement("div");
+          controls.className = "service-controls";
+
+          const switchWrap = document.createElement("label");
+          switchWrap.className = "switch-wrap";
+          const sw = document.createElement("input");
+          sw.type = "checkbox";
+          sw.setAttribute("switch", "");
+          sw.className = "switch-input";
+          sw.checked = isVis;
+          sw.disabled = isBusy;
+          sw.setAttribute("aria-label", `Toggle visibility for ${cat.title}`);
+          sw.addEventListener("change", () => toggleServiceVisibility(key, sw.checked));
+          const swText = document.createElement("span");
+          swText.className = "switch-text";
+          swText.textContent = isVis ? "Visible" : "Hidden";
+          switchWrap.append(sw, swText);
+
+          const actions = document.createElement("div");
+          actions.className = "row-icon-actions";
+
+          const editBtn = document.createElement("button");
+          editBtn.type = "button";
+          editBtn.className = "btn-icon";
+          editBtn.setAttribute("aria-label", `Edit ${cat.title}`);
+          editBtn.title = "Edit service";
+          editBtn.innerHTML = ICONS.edit;
+          editBtn.addEventListener("click", () => openServiceDialog(key));
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "btn-icon danger";
+          delBtn.setAttribute("aria-label", `Delete ${cat.title}`);
+          delBtn.title = "Delete service";
+          delBtn.innerHTML = ICONS.trash;
+          delBtn.addEventListener("click", () => promptDeleteService(key));
+
+          actions.append(editBtn, delBtn);
+          controls.append(switchWrap, actions);
+
+          li.append(selectBtn, controls);
+          list.appendChild(li);
+        }
+
+        el.servicesContainer.replaceChildren(list);
+      }
+
+      function renderDetailPanel() {
+        if (state.loading) {
+          el.detailPanelContent.innerHTML =
+            `<div class="state-box"><div class="state-icon">${ICONS.layers}</div>` +
+            `<h2 id="detailTitle" class="state-title">Loading services…</h2>` +
+            `<p class="state-desc">Fetching categories and subservices from your Firebase Realtime Database.</p></div>`;
+          return;
+        }
+
+        const cat = state.selectedKey ? state.categories[state.selectedKey] : null;
+        if (!cat) {
+          const box = document.createElement("div");
+          box.className = "state-box";
+          box.innerHTML = `<div class="state-icon">${ICONS.folder}</div>`;
+          const h2 = document.createElement("h2");
+          h2.id = "detailTitle";
+          h2.className = "state-title";
+          h2.textContent = state.error ? "No data loaded" : "Select or create a service";
+          const p = document.createElement("p");
+          p.className = "state-desc";
+          p.textContent = state.error
+            ? "Unable to reach Firebase Realtime Database right now."
+            : "Choose a service from the left panel to manage its subservices, links, and visibility.";
+          box.append(h2, p);
+          if (!state.error) {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "btn btn-primary";
+            btn.innerHTML = `${ICONS.plus}<span>Add Service</span>`;
+            btn.addEventListener("click", () => openServiceDialog(null));
+            box.appendChild(btn);
+          }
+          el.detailPanelContent.replaceChildren(box);
+          return;
+        }
+
+        const catKey = state.selectedKey;
+        const isCatVis = cat.visibility !== false;
+        const isCatBusy = state.busyIds.has(`cat:${catKey}`);
+        const isBulkBusy = state.busyIds.has(`bulk:${catKey}`);
+        const itemsMap = cat.items || {};
+        const allItemKeys = Object.keys(itemsMap).sort(compareKeys);
+        const q = state.itemSearch.trim().toLowerCase();
+
+        const filteredItemKeys = allItemKeys.filter((ik) => {
+          const it = itemsMap[ik];
+          const isVis = it.visibility !== false;
+          if (state.itemFilter === "visible" && !isVis) return false;
+          if (state.itemFilter === "hidden" && isVis) return false;
+          if (q) {
+            const hay = [it.title, it.pdf_url, ...(it.keywords || []), ik].join(" ").toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        const frag = document.createDocumentFragment();
+
+        // Detail Header
+        const header = document.createElement("div");
+        header.className = "detail-header";
+
+        const top = document.createElement("div");
+        top.className = "detail-top";
+
+        const identity = document.createElement("div");
+        identity.className = "detail-identity";
+        identity.appendChild(createIconElement(cat.icon_url, cat.title, "detail-icon"));
+
+        const headingGroup = document.createElement("div");
+        headingGroup.className = "detail-heading-group";
+
+        const h2 = document.createElement("h2");
+        h2.id = "detailTitle";
+        h2.className = "detail-title";
+        h2.textContent = cat.title || "(Untitled service)";
+
+        const badges = document.createElement("div");
+        badges.className = "detail-badges";
+
+        const idBadge = document.createElement("span");
+        idBadge.className = "badge badge-id";
+        idBadge.textContent = `ID #${catKey}`;
+
+        const visBadge = document.createElement("span");
+        visBadge.className = `badge ${isCatVis ? "badge-visible" : "badge-hidden"}`;
+        visBadge.innerHTML = `${isCatVis ? ICONS.eye : ICONS.eyeOff}<span>${isCatVis ? "Visible" : "Hidden"}</span>`;
+
+        const countBadge = document.createElement("span");
+        countBadge.className = "panel-count";
+        countBadge.textContent = `${allItemKeys.length} ${allItemKeys.length === 1 ? "subservice" : "subservices"}`;
+
+        badges.append(idBadge, visBadge, countBadge);
+        headingGroup.append(h2, badges);
+        identity.appendChild(headingGroup);
+
+        // Header actions
+        const actions = document.createElement("div");
+        actions.className = "detail-actions";
+
+        const catSwitchWrap = document.createElement("label");
+        catSwitchWrap.className = "switch-wrap";
+        const catSw = document.createElement("input");
+        catSw.type = "checkbox";
+        catSw.setAttribute("switch", "");
+        catSw.className = "switch-input";
+        catSw.checked = isCatVis;
+        catSw.disabled = isCatBusy;
+        catSw.setAttribute("aria-label", `Toggle visibility for ${cat.title}`);
+        catSw.addEventListener("change", () => toggleServiceVisibility(catKey, catSw.checked));
+        const catSwTxt = document.createElement("span");
+        catSwTxt.className = "switch-text";
+        catSwTxt.textContent = isCatVis ? "On" : "Off";
+        catSwitchWrap.append(catSw, catSwTxt);
+
+        const editCatBtn = document.createElement("button");
+        editCatBtn.type = "button";
+        editCatBtn.className = "btn btn-secondary btn-sm";
+        editCatBtn.innerHTML = `${ICONS.edit}<span>Edit</span>`;
+        editCatBtn.addEventListener("click", () => openServiceDialog(catKey));
+
+        const delCatBtn = document.createElement("button");
+        delCatBtn.type = "button";
+        delCatBtn.className = "btn btn-danger-outline btn-sm";
+        delCatBtn.innerHTML = `${ICONS.trash}<span>Delete</span>`;
+        delCatBtn.addEventListener("click", () => promptDeleteService(catKey));
+
+        const addItemBtn = document.createElement("button");
+        addItemBtn.type = "button";
+        addItemBtn.className = "btn btn-primary btn-sm";
+        addItemBtn.innerHTML = `${ICONS.plus}<span>Add Subservice</span>`;
+        addItemBtn.addEventListener("click", () => openItemDialog(catKey, null));
+
+        actions.append(catSwitchWrap, editCatBtn, delCatBtn, addItemBtn);
+        top.append(identity, actions);
+
+        // Toolbar (Subservice Search + Filters + Bulk Visibility)
+        const toolbar = document.createElement("div");
+        toolbar.className = "detail-toolbar";
+
+        const searchBox = document.createElement("div");
+        searchBox.className = "search-box";
+        searchBox.innerHTML = ICONS.search;
+
+        const searchLabel = document.createElement("label");
+        searchLabel.htmlFor = "itemSearchInput";
+        searchLabel.className = "sr-only";
+        searchLabel.textContent = "Search subservices";
+
+        const searchInput = document.createElement("input");
+        searchInput.id = "itemSearchInput";
+        searchInput.type = "search";
+        searchInput.className = "input";
+        searchInput.placeholder = "Search subservices or link…";
+        searchInput.value = state.itemSearch;
+        searchInput.autocomplete = "off";
+
+        const clearBtn = document.createElement("button");
+        clearBtn.type = "button";
+        clearBtn.className = "search-clear";
+        clearBtn.setAttribute("aria-label", "Clear subservice search");
+        clearBtn.innerHTML = ICONS.close;
+        clearBtn.hidden = !state.itemSearch;
+
+        searchInput.addEventListener("input", (e) => {
+          state.itemSearch = e.target.value;
+          clearBtn.hidden = !state.itemSearch;
+          const pos = e.target.selectionStart;
+          renderDetailPanel();
+          const refreshed = document.getElementById("itemSearchInput");
+          if (refreshed) {
+            refreshed.focus();
+            try { refreshed.setSelectionRange(pos, pos); } catch { /* ignore */ }
+          }
+        });
+
+        clearBtn.addEventListener("click", () => {
+          state.itemSearch = "";
+          renderDetailPanel();
+          const refreshed = document.getElementById("itemSearchInput");
+          if (refreshed) refreshed.focus();
+        });
+
+        searchBox.append(searchLabel, searchInput, clearBtn);
+
+        const rightGroup = document.createElement("div");
+        rightGroup.className = "toolbar-right";
+
+        const pills = document.createElement("div");
+        pills.className = "filter-pills";
+        pills.setAttribute("role", "group");
+        pills.setAttribute("aria-label", "Filter subservices by visibility");
+        for (const [val, label] of [["all", "All"], ["visible", "Visible"], ["hidden", "Hidden"]]) {
+          const pbtn = document.createElement("button");
+          pbtn.type = "button";
+          pbtn.className = "pill-btn";
+          pbtn.setAttribute("aria-pressed", state.itemFilter === val ? "true" : "false");
+          pbtn.textContent = label;
+          pbtn.addEventListener("click", () => {
+            state.itemFilter = val;
+            renderDetailPanel();
+          });
+          pills.appendChild(pbtn);
+        }
+
+        rightGroup.appendChild(pills);
+
+        if (allItemKeys.length > 0) {
+          const bulkGroup = document.createElement("div");
+          bulkGroup.className = "bulk-actions";
+
+          const showAllBtn = document.createElement("button");
+          showAllBtn.type = "button";
+          showAllBtn.className = "btn btn-tertiary btn-sm";
+          showAllBtn.textContent = "Show all";
+          showAllBtn.disabled = isBulkBusy;
+          showAllBtn.addEventListener("click", () => setAllItemsVisibility(catKey, true));
+
+          const hideAllBtn = document.createElement("button");
+          hideAllBtn.type = "button";
+          hideAllBtn.className = "btn btn-tertiary btn-sm";
+          hideAllBtn.textContent = "Hide all";
+          hideAllBtn.disabled = isBulkBusy;
+          hideAllBtn.addEventListener("click", () => setAllItemsVisibility(catKey, false));
+
+          bulkGroup.append(showAllBtn, hideAllBtn);
+          rightGroup.appendChild(bulkGroup);
+        }
+
+        toolbar.append(searchBox, rightGroup);
+        header.append(top, toolbar);
+        frag.appendChild(header);
+
+        // Subservices Table or Empty State
+        if (allItemKeys.length === 0) {
+          const box = document.createElement("div");
+          box.className = "state-box";
+          box.innerHTML = `<div class="state-icon">${ICONS.layers}</div>`;
+          const t = document.createElement("p");
+          t.className = "state-title";
+          t.textContent = "No subservices yet";
+          const d = document.createElement("p");
+          d.className = "state-desc";
+          d.textContent = `Add the first subservice under "${cat.title}".`;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "btn btn-primary btn-sm";
+          btn.innerHTML = `${ICONS.plus}<span>Add Subservice</span>`;
+          btn.addEventListener("click", () => openItemDialog(catKey, null));
+          box.append(t, d, btn);
+          frag.appendChild(box);
+        } else if (filteredItemKeys.length === 0) {
+          const box = document.createElement("div");
+          box.className = "state-box";
+          box.innerHTML = `<div class="state-icon">${ICONS.search}</div>`;
+          const t = document.createElement("p");
+          t.className = "state-title";
+          t.textContent = "No matching subservices";
+          const d = document.createElement("p");
+          d.className = "state-desc";
+          d.textContent = "Adjust your search or visibility filter to see items.";
+          box.append(t, d);
+          frag.appendChild(box);
+        } else {
+          const wrapper = document.createElement("div");
+          wrapper.className = "table-wrapper";
+          wrapper.tabIndex = 0;
+          wrapper.setAttribute("role", "region");
+          wrapper.setAttribute("aria-label", `Subservices for ${cat.title}`);
+
+          const table = document.createElement("table");
+          table.className = "data-table";
+
+          const caption = document.createElement("caption");
+          caption.className = "sr-only";
+          caption.textContent = `Subservices belonging to ${cat.title}`;
+
+          const thead = document.createElement("thead");
+          thead.innerHTML = `
+            <tr>
+              <th scope="col" class="col-id">ID</th>
+              <th scope="col">Subservice</th>
+              <th scope="col">Link</th>
+              <th scope="col">Visibility</th>
+              <th scope="col" class="col-actions">Actions</th>
+            </tr>
+          `;
+
+          const tbody = document.createElement("tbody");
+
+          for (const ik of filteredItemKeys) {
+            const it = itemsMap[ik];
+            const isVis = it.visibility !== false;
+            const isBusy = isBulkBusy || state.busyIds.has(`item:${catKey}:${ik}`);
+
+            const tr = document.createElement("tr");
+
+            // ID cell
+            const tdId = document.createElement("td");
+            tdId.className = "col-id";
+            tdId.textContent = `#${ik}`;
+
+            // Title row header
+            const thTitle = document.createElement("th");
+            thTitle.scope = "row";
+            const titleCell = document.createElement("div");
+            titleCell.className = `subservice-title-cell${!isVis ? " is-hidden-state" : ""}`;
+            const titleSpan = document.createElement("span");
+            titleSpan.className = "subservice-name";
+            titleSpan.textContent = it.title || "(Untitled subservice)";
+            titleCell.appendChild(titleSpan);
+
+            if (it.keywords && it.keywords.length > 0) {
+              const kwWrap = document.createElement("div");
+              kwWrap.className = "subservice-keywords";
+              for (const kw of it.keywords.slice(0, 6)) {
+                const kwBadge = document.createElement("span");
+                kwBadge.className = "badge badge-keyword";
+                kwBadge.textContent = kw;
+                kwWrap.appendChild(kwBadge);
+              }
+              titleCell.appendChild(kwWrap);
+            }
+            thTitle.appendChild(titleCell);
+
+            // Link cell
+            const tdLink = document.createElement("td");
+            if (isSafeHttpUrl(it.pdf_url)) {
+              const a = document.createElement("a");
+              a.className = "link-chip";
+              a.href = it.pdf_url;
+              a.target = "_blank";
+              a.rel = "noopener noreferrer";
+              a.title = it.pdf_url;
+              const label = document.createElement("span");
+              label.textContent = formatLinkLabel(it.pdf_url);
+              a.innerHTML = ICONS.external;
+              a.prepend(label);
+              tdLink.appendChild(a);
+            } else {
+              const none = document.createElement("span");
+              none.className = "no-link";
+              none.textContent = "No link";
+              tdLink.appendChild(none);
+            }
+
+            // Visibility switch cell
+            const tdVis = document.createElement("td");
+            const swWrap = document.createElement("label");
+            swWrap.className = "switch-wrap";
+            const sw = document.createElement("input");
+            sw.type = "checkbox";
+            sw.setAttribute("switch", "");
+            sw.className = "switch-input";
+            sw.checked = isVis;
+            sw.disabled = isBusy;
+            sw.setAttribute("aria-label", `Toggle visibility for ${it.title}`);
+            sw.addEventListener("change", () => toggleItemVisibility(catKey, ik, sw.checked));
+            const swTxt = document.createElement("span");
+            swTxt.className = "switch-text";
+            swTxt.textContent = isVis ? "Visible" : "Hidden";
+            swWrap.append(sw, swTxt);
+            tdVis.appendChild(swWrap);
+
+            // Actions cell
+            const tdAct = document.createElement("td");
+            tdAct.className = "col-actions";
+            const actGroup = document.createElement("div");
+            actGroup.className = "row-icon-actions";
+
+            const editBtn = document.createElement("button");
+            editBtn.type = "button";
+            editBtn.className = "btn-icon";
+            editBtn.setAttribute("aria-label", `Edit ${it.title}`);
+            editBtn.title = "Edit subservice";
+            editBtn.innerHTML = ICONS.edit;
+            editBtn.addEventListener("click", () => openItemDialog(catKey, ik));
+
+            const delBtn = document.createElement("button");
+            delBtn.type = "button";
+            delBtn.className = "btn-icon danger";
+            delBtn.setAttribute("aria-label", `Delete ${it.title}`);
+            delBtn.title = "Delete subservice";
+            delBtn.innerHTML = ICONS.trash;
+            delBtn.addEventListener("click", () => promptDeleteItem(catKey, ik));
+
+            actGroup.append(editBtn, delBtn);
+            tdAct.appendChild(actGroup);
+
+            tr.append(tdId, thTitle, tdLink, tdVis, tdAct);
+            tbody.appendChild(tr);
+          }
+
+          table.append(caption, thead, tbody);
+          wrapper.appendChild(table);
+          frag.appendChild(wrapper);
+        }
+
+        el.detailPanelContent.replaceChildren(frag);
+      }
+
+      /* ===================================================================
+         Dialogs
+         =================================================================== */
+      function clearFieldError(node) {
+        node.textContent = "";
+        node.hidden = true;
+      }
+
+      function updateIconPreview() {
+        const url = el.serviceIconInput.value.trim();
+        const title = el.serviceTitleInput.value.trim() || "Service";
+        if (isSafeHttpUrl(url)) {
+          const img = document.createElement("img");
+          img.src = url;
+          img.alt = "";
+          img.addEventListener("error", () => {
+            el.serviceIconPreview.replaceChildren(document.createTextNode(getInitials(title)));
+          }, { once: true });
+          el.serviceIconPreview.replaceChildren(img);
+        } else {
+          el.serviceIconPreview.replaceChildren(document.createTextNode(getInitials(title)));
+        }
+      }
+
+      function openServiceDialog(catKey = null) {
+        state.editingServiceKey = catKey;
+        clearFieldError(el.serviceTitleError);
+        clearFieldError(el.serviceIconError);
+
+        if (catKey !== null && state.categories[catKey]) {
+          const cat = state.categories[catKey];
+          el.serviceDialogTitle.textContent = `Edit Service (#${catKey})`;
+          el.serviceTitleInput.value = cat.title || "";
+          el.serviceIconInput.value = cat.icon_url || "";
+          el.serviceVisibilityInput.checked = cat.visibility !== false;
+          el.serviceSubmitBtn.textContent = "Save Changes";
+        } else {
+          el.serviceDialogTitle.textContent = "Add Service";
+          el.serviceTitleInput.value = "";
+          el.serviceIconInput.value = "";
+          el.serviceVisibilityInput.checked = true;
+          el.serviceSubmitBtn.textContent = "Add Service";
+        }
+
+        el.serviceVisibilityLabel.textContent = el.serviceVisibilityInput.checked ? "Visible" : "Hidden";
+        updateIconPreview();
+        el.serviceDialog.showModal();
+      }
+
+      function openItemDialog(catKey, itemKey = null) {
+        state.editingItem = itemKey !== null ? { catKey, itemKey } : null;
+        clearFieldError(el.itemTitleError);
+        clearFieldError(el.itemUrlError);
+
+        // Populate parent service dropdown
+        el.itemCategorySelect.replaceChildren();
+        for (const k of Object.keys(state.categories).sort(compareKeys)) {
+          const opt = document.createElement("option");
+          opt.value = k;
+          opt.textContent = `#${k} — ${state.categories[k].title}`;
+          if (k === catKey) opt.selected = true;
+          el.itemCategorySelect.appendChild(opt);
+        }
+
+        if (itemKey !== null && state.categories[catKey]?.items?.[itemKey]) {
+          const it = state.categories[catKey].items[itemKey];
+          el.itemDialogTitle.textContent = `Edit Subservice (#${itemKey})`;
+          el.itemTitleInput.value = it.title || "";
+          el.itemUrlInput.value = it.pdf_url || "";
+          el.itemKeywordsInput.value = (it.keywords || []).join(", ");
+          el.itemVisibilityInput.checked = it.visibility !== false;
+          el.itemSubmitBtn.textContent = "Save Changes";
+        } else {
+          el.itemDialogTitle.textContent = "Add Subservice";
+          el.itemTitleInput.value = "";
+          el.itemUrlInput.value = "";
+          el.itemKeywordsInput.value = "";
+          el.itemVisibilityInput.checked = true;
+          el.itemSubmitBtn.textContent = "Add Subservice";
+        }
+
+        el.itemVisibilityLabel.textContent = el.itemVisibilityInput.checked ? "Visible" : "Hidden";
+        el.itemDialog.showModal();
+      }
+
+      function openConfirmDialog({ title, message, confirmLabel = "Delete permanently", onConfirm }) {
+        state.pendingConfirm = onConfirm;
+        el.confirmDialogTitle.textContent = title;
+        el.confirmMessage.textContent = message;
+        el.confirmDeleteBtn.textContent = confirmLabel;
+        el.confirmDialog.returnValue = "";
+        el.confirmDialog.showModal();
+      }
+
+      function promptDeleteService(catKey) {
+        const cat = state.categories[catKey];
+        if (!cat) return;
+        const count = Object.keys(cat.items || {}).length;
+        const subNote = count > 0 ? ` and its ${count} ${count === 1 ? "subservice" : "subservices"}` : "";
+        openConfirmDialog({
+          title: "Delete service?",
+          message: `This will permanently remove "${cat.title}" (#${catKey})${subNote} from Firebase Realtime Database. This action cannot be undone.`,
+          confirmLabel: "Delete service",
+          onConfirm: () => deleteService(catKey)
+        });
+      }
+
+      function promptDeleteItem(catKey, itemKey) {
+        const cat = state.categories[catKey];
+        const it = cat?.items?.[itemKey];
+        if (!it) return;
+        openConfirmDialog({
+          title: "Delete subservice?",
+          message: `This will permanently remove "${it.title}" (#${itemKey}) from "${cat.title}" in Firebase Realtime Database. This action cannot be undone.`,
+          confirmLabel: "Delete subservice",
+          onConfirm: () => deleteSubservice(catKey, itemKey)
+        });
+      }
+
+      function openSettingsDialog() {
+        clearFieldError(el.dbUrlError);
+        el.dbUrlInput.value = state.dbUrl;
+        el.dbAuthInput.value = state.authToken;
+        el.bumpVersionInput.checked = state.bumpVersion;
+        el.bumpVersionLabel.textContent = state.bumpVersion ? "On" : "Off";
+        el.importJsonInput.value = "";
+        el.settingsDialog.showModal();
+      }
+
+      /* ===================================================================
+         Light-dismiss fallback for browsers without <dialog closedby>
+         =================================================================== */
+      if (!("closedBy" in HTMLDialogElement.prototype)) {
+        const isOutside = (e, dialog) => {
+          const r = dialog.getBoundingClientRect();
+          return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+        };
+        for (const dialog of document.querySelectorAll('dialog[closedby="any"]')) {
+          let pressedOutside = false;
+          dialog.addEventListener("pointerdown", (e) => { pressedOutside = isOutside(e, dialog); });
+          dialog.addEventListener("pointerup", (e) => {
+            if (pressedOutside && isOutside(e, dialog)) dialog.close();
+          });
+        }
+      }
+
+      /* ===================================================================
+         Event Wiring
+         =================================================================== */
+      // Generic dialog close buttons
+      document.querySelectorAll("[data-close-dialog]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const dlg = document.getElementById(btn.getAttribute("data-close-dialog"));
+          if (dlg) dlg.close();
+        });
+      });
+
+      // Confirm dialog close result (reset returnValue cleanly)
+      el.confirmDialog.addEventListener("close", () => {
+        const rv = el.confirmDialog.returnValue;
+        el.confirmDialog.returnValue = "";
+        const fn = state.pendingConfirm;
+        state.pendingConfirm = null;
+        if (rv === "confirm" && typeof fn === "function") fn();
+      });
+
+      // Navbar controls
+      el.refreshBtn.addEventListener("click", () => loadCategories({ showSuccessToast: true }));
+      el.errorRetryBtn.addEventListener("click", () => loadCategories({ showSuccessToast: true }));
+      el.addServiceTopBtn.addEventListener("click", () => openServiceDialog(null));
+      el.settingsBtn.addEventListener("click", openSettingsDialog);
+
+      el.exportBtn.addEventListener("click", () => {
+        const exportObj = serializeForExport(state.categories);
+        const blob = new Blob([JSON.stringify(exportObj, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        const stamp = new Date().toISOString().slice(0, 10);
+        a.href = url;
+        a.download = `services-categories-backup-${stamp}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast("Exported categories JSON backup.", "success");
+      });
+
+      // Service search & filters
+      el.serviceSearch.addEventListener("input", (e) => {
+        state.serviceSearch = e.target.value;
+        el.serviceSearchClear.hidden = !state.serviceSearch;
+        renderServicesList();
+      });
+
+      el.serviceSearchClear.addEventListener("click", () => {
+        state.serviceSearch = "";
+        el.serviceSearch.value = "";
+        el.serviceSearchClear.hidden = true;
+        renderServicesList();
+        el.serviceSearch.focus();
+      });
+
+      document.querySelectorAll("[data-service-filter]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.serviceFilter = btn.getAttribute("data-service-filter");
+          document.querySelectorAll("[data-service-filter]").forEach((b) => {
+            b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+          });
+          renderServicesList();
+        });
+      });
+
+      // Service form live helpers & submit
+      el.serviceTitleInput.addEventListener("input", () => {
+        clearFieldError(el.serviceTitleError);
+        updateIconPreview();
+      });
+      el.serviceIconInput.addEventListener("input", () => {
+        clearFieldError(el.serviceIconError);
+        updateIconPreview();
+      });
+      el.serviceVisibilityInput.addEventListener("change", () => {
+        el.serviceVisibilityLabel.textContent = el.serviceVisibilityInput.checked ? "Visible" : "Hidden";
+      });
+
+      el.serviceForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        clearFieldError(el.serviceTitleError);
+        clearFieldError(el.serviceIconError);
+
+        const title = el.serviceTitleInput.value.trim();
+        const icon_url = el.serviceIconInput.value.trim();
+        const visibility = el.serviceVisibilityInput.checked;
+
+        if (!title) {
+          el.serviceTitleError.textContent = "Service title is required.";
+          el.serviceTitleError.hidden = false;
+          el.serviceTitleInput.focus();
+          return;
+        }
+        if (icon_url && !isSafeHttpUrl(icon_url)) {
+          el.serviceIconError.textContent = "Enter a valid http:// or https:// URL, or leave blank.";
+          el.serviceIconError.hidden = false;
+          el.serviceIconInput.focus();
+          return;
+        }
+
+        saveService({ title, icon_url, visibility });
+      });
+
+      // Item form live helpers & submit
+      el.itemTitleInput.addEventListener("input", () => clearFieldError(el.itemTitleError));
+      el.itemUrlInput.addEventListener("input", () => clearFieldError(el.itemUrlError));
+      el.itemVisibilityInput.addEventListener("change", () => {
+        el.itemVisibilityLabel.textContent = el.itemVisibilityInput.checked ? "Visible" : "Hidden";
+      });
+
+      el.itemForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        clearFieldError(el.itemTitleError);
+        clearFieldError(el.itemUrlError);
+
+        const targetCatKey = el.itemCategorySelect.value;
+        const title = el.itemTitleInput.value.trim();
+        const pdf_url = el.itemUrlInput.value.trim();
+        const visibility = el.itemVisibilityInput.checked;
+        const keywords = el.itemKeywordsInput.value
+          .split(",")
+          .map((s) => s.trim())
+          .filter(Boolean);
+
+        if (!title) {
+          el.itemTitleError.textContent = "Subservice title is required.";
+          el.itemTitleError.hidden = false;
+          el.itemTitleInput.focus();
+          return;
+        }
+        if (pdf_url && !isSafeHttpUrl(pdf_url)) {
+          el.itemUrlError.textContent = "Enter a valid http:// or https:// URL, or leave blank.";
+          el.itemUrlError.hidden = false;
+          el.itemUrlInput.focus();
+          return;
+        }
+
+        saveSubservice(targetCatKey, { title, pdf_url, visibility, keywords });
+      });
+
+      // Settings form
+      el.bumpVersionInput.addEventListener("change", () => {
+        el.bumpVersionLabel.textContent = el.bumpVersionInput.checked ? "On" : "Off";
+      });
+
+      el.resetSettingsBtn.addEventListener("click", () => {
+        el.dbUrlInput.value = DEFAULT_DB_URL;
+        el.dbAuthInput.value = "";
+        el.bumpVersionInput.checked = true;
+        el.bumpVersionLabel.textContent = "On";
+        clearFieldError(el.dbUrlError);
+      });
+
+      el.settingsForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        clearFieldError(el.dbUrlError);
+        const url = normalizeDbUrl(el.dbUrlInput.value);
+        if (!isSafeHttpUrl(url)) {
+          el.dbUrlError.textContent = "Enter a valid Firebase Realtime Database URL (https://...).";
+          el.dbUrlError.hidden = false;
+          el.dbUrlInput.focus();
+          return;
+        }
+        state.dbUrl = url;
+        state.authToken = el.dbAuthInput.value.trim();
+        state.bumpVersion = el.bumpVersionInput.checked;
+
+        localStorage.setItem(STORAGE_KEYS.dbUrl, state.dbUrl);
+        localStorage.setItem(STORAGE_KEYS.bumpVersion, String(state.bumpVersion));
+        if (state.authToken) {
+          sessionStorage.setItem(STORAGE_KEYS.authToken, state.authToken);
+        } else {
+          sessionStorage.removeItem(STORAGE_KEYS.authToken);
+        }
+
+        el.settingsDialog.close();
+        loadCategories({ showSuccessToast: true });
+      });
+
+      el.importJsonInput.addEventListener("change", async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        try {
+          const text = await file.text();
+          const parsed = JSON.parse(text);
+          if (!parsed || (typeof parsed !== "object")) {
+            throw new Error("JSON root must be an array or object of categories.");
+          }
+          const previewCount = Object.keys(normalizeCategories(parsed)).length;
+          el.settingsDialog.close();
+          openConfirmDialog({
+            title: "Overwrite database with JSON?",
+            message: `This will replace /categories in Firebase with ${previewCount} services from "${file.name}". Consider exporting a backup first.`,
+            confirmLabel: "Import & Overwrite",
+            onConfirm: () => importCategoriesJson(parsed)
+          });
+        } catch (err) {
+          showToast(`Invalid JSON file: ${err.message}`, "error", 5000);
+        } finally {
+          el.importJsonInput.value = "";
+        }
+      });
+
+      // Kick off initial load
+      loadCategories();
+    })();
+  </script>
+</body>
+</html>
