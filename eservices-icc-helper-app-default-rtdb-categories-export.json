@@ -6,19 +6,23 @@
       null,
       {
         "pdf_url": "https://drive.google.com/uc?export=download&id=1l7890afJTqX5WSrcvs0IKprVf-yXEAgf",
-        "title": "How to Download Aadhaar Card"
+        "title": "How to Download Aadhaar Card",
+        "visibility": true
       },
       {
         "pdf_url": "https://drive.google.com/uc?export=download&id=1DmFdZ13po9QAb04hxTcAguxSTIpu5ugl",
-        "title": "Update Aadhaar Card Online"
+        "title": "Update Aadhaar Card Online",
+        "visibility": true
       },
       {
         "pdf_url": "https://drive.google.com/uc?export=download&id=1FLBVmY-87mORB_LK8Z-zUACygq4q6vSc",
-        "title": "Link Aadhaar with Mobile Number"
+        "title": "Link Aadhaar with Mobile Number",
+        "visibility": true
       },
       {
         "pdf_url": "https://drive.google.com/uc?export=download&id=1qCVemyngOFqNPhOEh4SEdgjT6Bj22VHA",
-        "title": "Check Aadhaar Update Status"
+        "title": "Check Aadhaar Update Status",
+        "visibility": true
       }
     ],
     "title": "Aadhaar Services",
@@ -30,19 +34,23 @@
       null,
       {
         "pdf_url": "https://drive.google.com/uc?export=download&id=1wcLeVNYInvJ7QabjC7vPkPPp2KnBCJws",
-        "title": "Apply for New PAN Card"
+        "title": "Apply for New PAN Card",
+        "visibility": true
       },
       {
         "pdf_url": "https://drive.google.com/uc?export=download&id=1WW6txM69eVvT3tD2AI4uTGoHUr7McXoI",
-        "title": "Download e-PAN Card"
+        "title": "Download e-PAN Card",
+        "visibility": true
       },
       {
         "pdf_url": "https://drive.google.com/uc?export=download&id=1u_IDBsE6iVnNGDy99PB_DtRXNuKc-l4V",
-        "title": "Link PAN with Aadhaar Card"
+        "title": "Link PAN with Aadhaar Card",
+        "visibility": true
       },
       {
         "pdf_url": "https://drive.google.com/uc?export=download&id=17ar7VpMdOUcI4VlymzeL17WhEsGGFHGj",
-        "title": "Correction in PAN Card Details"
+        "title": "Correction in PAN Card Details",
+        "visibility": true
       }
     ],
     "title": "PAN Card Services",
@@ -54,19 +62,23 @@
       null,
       {
         "pdf_url": "https://drive.google.com/uc?export=download&id=1ECtBFKy2gsbV0cPHnzwv3bL-s5g8Nong",
-        "title": "Apply for New Voter ID"
+        "title": "Apply for New Voter ID",
+        "visibility": true
       },
       {
         "pdf_url": "https://drive.google.com/uc?export=download&id=1NNiV7YCJPZW-OifLGj07GPeBHkIRquV5",
-        "title": "Update Voter ID Address"
+        "title": "Update Voter ID Address",
+        "visibility": true
       },
       {
         "pdf_url": "https://drive.google.com/uc?export=download&id=15ZPKRthtASpIbANW2IpgsbeJ7VqmCUob",
-        "title": "Download Digital Voter ID"
+        "title": "Download Digital Voter ID",
+        "visibility": true
       },
       {
         "pdf_url": "https://drive.google.com/uc?export=download&id=1KlGR5OnvgWvWPb98ZWXYN8_AcxREJRRe",
-        "title": "Search Name in Electoral Roll"
+        "title": "Search Name in Electoral Roll",
+        "visibility": true
       }
     ],
     "title": "Voter ID Services",
@@ -78,19 +90,23 @@
       null,
       {
         "pdf_url": "https://drive.google.com/uc?export=download&id=1o2mIYwnwAQJzhjdNnG3qf3TTvmw81IvT",
-        "title": "Apply for New Ration Card"
+        "title": "Apply for New Ration Card",
+        "visibility": true
       },
       {
         "pdf_url": "https://drive.google.com/uc?export=download&id=1LG07A4Covwjz0EOF1nCsO705lGRlMF9p",
-        "title": "Check Ration Card Status"
+        "title": "Check Ration Card Status",
+        "visibility": true
       },
       {
         "pdf_url": "https://drive.google.com/uc?export=download&id=1xXEAHJg72EI0vWJnRAqXBdf7C8Wp3PDV",
-        "title": "Add Family Member to Ration Card"
+        "title": "Add Family Member to Ration Card",
+        "visibility": true
       },
       {
         "pdf_url": "https://drive.google.com/uc?export=download&id=10EDlIf4E_hgLXp7dEi69mWX3c_pVfFYu",
-        "title": "Download E-Ration Card"
+        "title": "Download E-Ration Card",
+        "visibility": true
       }
     ],
     "title": "Ration Card Services",
@@ -102,19 +118,23 @@
       null,
       {
         "pdf_url": "https://drive.google.com/uc?export=download&id=1_P1KDBpooxfHyOrbD4wbky_O88y5D44b",
-        "title": "Apply for New Passport"
+        "title": "Apply for New Passport",
+        "visibility": true
       },
       {
         "pdf_url": "https://drive.google.com/uc?export=download&id=18k9BBma3JCPphHeJrkt9x2XltKL8QuQz",
-        "title": "Track Passport Application"
+        "title": "Track Passport Application",
+        "visibility": true
       },
       {
         "pdf_url": "https://drive.google.com/uc?export=download&id=1DWx3Le_0cU6HkcT2uvy_ffswBI3q-NvG",
-        "title": "Passport Renewal Process"
+        "title": "Passport Renewal Process",
+        "visibility": true
       },
       {
         "pdf_url": "https://drive.google.com/uc?export=download&id=1CA2ONybYBKzHm84-8O1d09npuFA-HvHr",
-        "title": "Book Appointment at Passport Kendra"
+        "title": "Book Appointment at Passport Kendra",
+        "visibility": true
       }
     ],
     "title": "Passport Services",
@@ -126,19 +146,23 @@
       null,
       {
         "pdf_url": "https://drive.google.com/uc?export=download&id=1Tg7OAwjXWfDFYxSh2UkU64oLWPca3lOx",
-        "title": "How to Apply for Ayushman Card"
+        "title": "How to Apply for Ayushman Card",
+        "visibility": true
       },
       {
         "pdf_url": "https://drive.google.com/uc?export=download&id=13UMCpACTI2adM3MRvDs-yfuYKeD-Jc7c",
-        "title": "Check Eligibility for Ayushman Bharat"
+        "title": "Check Eligibility for Ayushman Bharat",
+        "visibility": true
       },
       {
         "pdf_url": "https://drive.google.com/uc?export=download&id=1waOyISBcuSrxAUhLAw9VR9z_o7y-e77E",
-        "title": "Download Ayushman Golden Card"
+        "title": "Download Ayushman Golden Card",
+        "visibility": true
       },
       {
         "pdf_url": "https://drive.google.com/uc?export=download&id=1oKyNLWYDhafbuAe3QIHd3Uk58DkVF4vi",
-        "title": "Find Empanelled Hospitals"
+        "title": "Find Empanelled Hospitals",
+        "visibility": true
       }
     ],
     "title": "Ayushman Bharat Services",
@@ -150,19 +174,23 @@
       null,
       {
         "pdf_url": "https://drive.google.com/uc?export=download&id=1lom23Eajn8ACwM6q7zl2sEhVZucYDlhH",
-        "title": "Apply for Learning License"
+        "title": "Apply for Learning License",
+        "visibility": true
       },
       {
         "pdf_url": "https://drive.google.com/uc?export=download&id=1b2i9ZyDPWRzxc2pMJbeTRvk0HBLMskcG",
-        "title": "Apply for Permanent Driving License"
+        "title": "Apply for Permanent Driving License",
+        "visibility": true
       },
       {
         "pdf_url": "https://drive.google.com/uc?export=download&id=14g4hfqJ_MFHBJGMsNHUMuWNUC11WALsP",
-        "title": "Renew Driving License Online"
+        "title": "Renew Driving License Online",
+        "visibility": true
       },
       {
         "pdf_url": "https://drive.google.com/uc?export=download&id=1FRZHpwPynICR9ejLj0cuNZqL7zoh2oyo",
-        "title": "Download Virtual Driving License"
+        "title": "Download Virtual Driving License",
+        "visibility": true
       }
     ],
     "title": "Driving License Services",
@@ -174,79 +202,98 @@
       null,
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Income Tax e-Filing Registration"
+        "title": "Income Tax e-Filing Registration",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "File ITR-1 Online"
+        "title": "File ITR-1 Online",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "File ITR-2 Online"
+        "title": "File ITR-2 Online",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "File ITR-3 Online"
+        "title": "File ITR-3 Online",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "File ITR-4 Online"
+        "title": "File ITR-4 Online",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "ITR Revised Return"
+        "title": "ITR Revised Return",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "ITR Updated Return"
+        "title": "ITR Updated Return",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "ITR-V Download"
+        "title": "ITR-V Download",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Income Tax Refund Status"
+        "title": "Income Tax Refund Status",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Income Tax Return Status"
+        "title": "Income Tax Return Status",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "e-Verify Income Tax Return"
+        "title": "e-Verify Income Tax Return",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Download Form 26AS"
+        "title": "Download Form 26AS",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "View Annual Information Statement (AIS)"
+        "title": "View Annual Information Statement (AIS)",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "View Taxpayer Information Summary (TIS)"
+        "title": "View Taxpayer Information Summary (TIS)",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Income Tax Challan Payment"
+        "title": "Income Tax Challan Payment",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Respond to Income Tax Notice"
+        "title": "Respond to Income Tax Notice",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Income Tax Grievance"
+        "title": "Income Tax Grievance",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Download Filed ITR"
+        "title": "Download Filed ITR",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Download Income Tax Intimation"
+        "title": "Download Income Tax Intimation",
+        "visibility": true
       }
     ],
     "title": "Income Tax & ITR Services",
@@ -258,63 +305,78 @@
       null,
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "UAN Registration"
+        "title": "UAN Registration",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "UAN Activation"
+        "title": "UAN Activation",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "UAN Login"
+        "title": "UAN Login",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Update UAN KYC"
+        "title": "Update UAN KYC",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Link Aadhaar with UAN"
+        "title": "Link Aadhaar with UAN",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Update Bank Account in EPFO"
+        "title": "Update Bank Account in EPFO",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Update Mobile Number in EPFO"
+        "title": "Update Mobile Number in EPFO",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Check PF Balance"
+        "title": "Check PF Balance",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Download EPF Passbook"
+        "title": "Download EPF Passbook",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "PF Transfer Online"
+        "title": "PF Transfer Online",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "PF Withdrawal Claim"
+        "title": "PF Withdrawal Claim",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Pension Claim"
+        "title": "Pension Claim",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Claim Status Tracking"
+        "title": "Claim Status Tracking",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Download UAN Card"
+        "title": "Download UAN Card",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "EPFO Grievance"
+        "title": "EPFO Grievance",
+        "visibility": true
       }
     ],
     "title": "EPFO & PF Services",
@@ -326,63 +388,78 @@
       null,
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "DigiLocker Registration"
+        "title": "DigiLocker Registration",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "DigiLocker Login"
+        "title": "DigiLocker Login",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Link Aadhaar with DigiLocker"
+        "title": "Link Aadhaar with DigiLocker",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Download Aadhaar from DigiLocker"
+        "title": "Download Aadhaar from DigiLocker",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Download PAN from DigiLocker"
+        "title": "Download PAN from DigiLocker",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Download Driving Licence from DigiLocker"
+        "title": "Download Driving Licence from DigiLocker",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Download Vehicle RC from DigiLocker"
+        "title": "Download Vehicle RC from DigiLocker",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Download Voter ID from DigiLocker"
+        "title": "Download Voter ID from DigiLocker",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Download Marksheet from DigiLocker"
+        "title": "Download Marksheet from DigiLocker",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Download Birth Certificate from DigiLocker"
+        "title": "Download Birth Certificate from DigiLocker",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Download Insurance Documents"
+        "title": "Download Insurance Documents",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Download Government Documents"
+        "title": "Download Government Documents",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Upload Documents to DigiLocker"
+        "title": "Upload Documents to DigiLocker",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Share DigiLocker Documents"
+        "title": "Share DigiLocker Documents",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "DigiLocker Account Recovery"
+        "title": "DigiLocker Account Recovery",
+        "visibility": true
       }
     ],
     "title": "DigiLocker Services",
@@ -394,43 +471,53 @@
       null,
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "New e-Shram Registration"
+        "title": "New e-Shram Registration",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Download e-Shram Card"
+        "title": "Download e-Shram Card",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Update e-Shram Profile"
+        "title": "Update e-Shram Profile",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Update Mobile Number in e-Shram"
+        "title": "Update Mobile Number in e-Shram",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Update Bank Details in e-Shram"
+        "title": "Update Bank Details in e-Shram",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Update Occupation in e-Shram"
+        "title": "Update Occupation in e-Shram",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Check e-Shram Registration Status"
+        "title": "Check e-Shram Registration Status",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "e-Shram Card Reprint"
+        "title": "e-Shram Card Reprint",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "e-Shram Profile Correction"
+        "title": "e-Shram Profile Correction",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "e-Shram Grievance"
+        "title": "e-Shram Grievance",
+        "visibility": true
       }
     ],
     "title": "e-Shram Services",
@@ -442,43 +529,53 @@
       null,
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "New Udyam Registration"
+        "title": "New Udyam Registration",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Download Udyam Registration Certificate"
+        "title": "Download Udyam Registration Certificate",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Print Udyam Certificate"
+        "title": "Print Udyam Certificate",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Update Udyam Registration"
+        "title": "Update Udyam Registration",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Udyam Registration Verification"
+        "title": "Udyam Registration Verification",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Forgot Udyam Registration Number"
+        "title": "Forgot Udyam Registration Number",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Udyam Profile Update"
+        "title": "Udyam Profile Update",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Udyam Grievance"
+        "title": "Udyam Grievance",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "MSME Registration Assistance"
+        "title": "MSME Registration Assistance",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "MSME Certificate Download"
+        "title": "MSME Certificate Download",
+        "visibility": true
       }
     ],
     "title": "Udyam MSME Services",
@@ -490,63 +587,78 @@
       null,
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "New GST Registration"
+        "title": "New GST Registration",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "GST Login Assistance"
+        "title": "GST Login Assistance",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Download GST Registration Certificate"
+        "title": "Download GST Registration Certificate",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "GST Registration Amendment"
+        "title": "GST Registration Amendment",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "GST Cancellation Application"
+        "title": "GST Cancellation Application",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "GST Revocation of Cancellation"
+        "title": "GST Revocation of Cancellation",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "GST Return Filing"
+        "title": "GST Return Filing",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "GSTR-1 Filing Assistance"
+        "title": "GSTR-1 Filing Assistance",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "GSTR-3B Filing Assistance"
+        "title": "GSTR-3B Filing Assistance",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "GST Payment Challan"
+        "title": "GST Payment Challan",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "GST Return Status"
+        "title": "GST Return Status",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "GST Registration Status"
+        "title": "GST Registration Status",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "GST Practitioner Services"
+        "title": "GST Practitioner Services",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "GST Search Taxpayer"
+        "title": "GST Search Taxpayer",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "GST Grievance"
+        "title": "GST Grievance",
+        "visibility": true
       }
     ],
     "title": "GST Services",
@@ -558,47 +670,58 @@
       null,
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "New FSSAI Registration"
+        "title": "New FSSAI Registration",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "FSSAI Basic Registration"
+        "title": "FSSAI Basic Registration",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "FSSAI State License"
+        "title": "FSSAI State License",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "FSSAI Central License"
+        "title": "FSSAI Central License",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "FSSAI License Renewal"
+        "title": "FSSAI License Renewal",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "FSSAI License Modification"
+        "title": "FSSAI License Modification",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Download FSSAI Certificate"
+        "title": "Download FSSAI Certificate",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "FSSAI Application Status"
+        "title": "FSSAI Application Status",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "FSSAI License Verification"
+        "title": "FSSAI License Verification",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "FSSAI Food Business Registration"
+        "title": "FSSAI Food Business Registration",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "FSSAI Grievance"
+        "title": "FSSAI Grievance",
+        "visibility": true
       }
     ],
     "title": "FSSAI Food License Services",
@@ -610,67 +733,83 @@
       null,
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "New Vehicle Registration"
+        "title": "New Vehicle Registration",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Download Vehicle RC"
+        "title": "Download Vehicle RC",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Duplicate RC Application"
+        "title": "Duplicate RC Application",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "RC Address Change"
+        "title": "RC Address Change",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "RC Ownership Transfer"
+        "title": "RC Ownership Transfer",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Vehicle Hypothecation Addition"
+        "title": "Vehicle Hypothecation Addition",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Vehicle Hypothecation Removal"
+        "title": "Vehicle Hypothecation Removal",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Vehicle Registration Renewal"
+        "title": "Vehicle Registration Renewal",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Vehicle Fitness Certificate"
+        "title": "Vehicle Fitness Certificate",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Vehicle Tax Payment"
+        "title": "Vehicle Tax Payment",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Vehicle Challan Check"
+        "title": "Vehicle Challan Check",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Pay Traffic Challan"
+        "title": "Pay Traffic Challan",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "PUC Certificate Check"
+        "title": "PUC Certificate Check",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Vehicle Registration Status"
+        "title": "Vehicle Registration Status",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Fancy Number Availability"
+        "title": "Fancy Number Availability",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "RTO Appointment"
+        "title": "RTO Appointment",
+        "visibility": true
       }
     ],
     "title": "Vehicle & RTO Services",
@@ -682,71 +821,88 @@
       null,
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Income Certificate"
+        "title": "Income Certificate",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Caste Certificate"
+        "title": "Caste Certificate",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Domicile Certificate"
+        "title": "Domicile Certificate",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Residence Certificate"
+        "title": "Residence Certificate",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "EWS Certificate"
+        "title": "EWS Certificate",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "OBC Certificate"
+        "title": "OBC Certificate",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "SC Certificate"
+        "title": "SC Certificate",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "ST Certificate"
+        "title": "ST Certificate",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Character Certificate"
+        "title": "Character Certificate",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Birth Certificate"
+        "title": "Birth Certificate",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Death Certificate"
+        "title": "Death Certificate",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Marriage Certificate"
+        "title": "Marriage Certificate",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Disability Certificate"
+        "title": "Disability Certificate",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Solvency Certificate"
+        "title": "Solvency Certificate",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Legal Heir Certificate"
+        "title": "Legal Heir Certificate",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Family Member Certificate"
+        "title": "Family Member Certificate",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Certificate Application Status"
+        "title": "Certificate Application Status",
+        "visibility": true
       }
     ],
     "title": "Certificates & e-District Services",
@@ -758,55 +914,68 @@
       null,
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "New Birth Registration"
+        "title": "New Birth Registration",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Birth Certificate Download"
+        "title": "Birth Certificate Download",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Birth Certificate Correction"
+        "title": "Birth Certificate Correction",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Birth Certificate Name Addition"
+        "title": "Birth Certificate Name Addition",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Birth Certificate Status"
+        "title": "Birth Certificate Status",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Death Registration"
+        "title": "Death Registration",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Death Certificate Download"
+        "title": "Death Certificate Download",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Death Certificate Correction"
+        "title": "Death Certificate Correction",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Death Certificate Status"
+        "title": "Death Certificate Status",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Family ID / Family Register Services"
+        "title": "Family ID / Family Register Services",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Marriage Registration Assistance"
+        "title": "Marriage Registration Assistance",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Marriage Certificate Download"
+        "title": "Marriage Certificate Download",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Marriage Certificate Correction"
+        "title": "Marriage Certificate Correction",
+        "visibility": true
       }
     ],
     "title": "Birth, Death & Family Services",
@@ -818,47 +987,58 @@
       null,
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Old Age Pension Application"
+        "title": "Old Age Pension Application",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Widow Pension Application"
+        "title": "Widow Pension Application",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Disability Pension Application"
+        "title": "Disability Pension Application",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Pension Status Check"
+        "title": "Pension Status Check",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Pension Payment Status"
+        "title": "Pension Payment Status",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Pension Beneficiary Search"
+        "title": "Pension Beneficiary Search",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Jeevan Pramaan Registration"
+        "title": "Jeevan Pramaan Registration",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Jeevan Pramaan Digital Life Certificate"
+        "title": "Jeevan Pramaan Digital Life Certificate",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Download Pension Certificate"
+        "title": "Download Pension Certificate",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Pension Grievance"
+        "title": "Pension Grievance",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Pension Profile Update"
+        "title": "Pension Profile Update",
+        "visibility": true
       }
     ],
     "title": "Government Pension Services",
@@ -870,59 +1050,73 @@
       null,
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "PM Kisan New Farmer Registration"
+        "title": "PM Kisan New Farmer Registration",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "PM Kisan Beneficiary Status"
+        "title": "PM Kisan Beneficiary Status",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "PM Kisan Installment Status"
+        "title": "PM Kisan Installment Status",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "PM Kisan e-KYC"
+        "title": "PM Kisan e-KYC",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "PM Kisan Aadhaar Correction"
+        "title": "PM Kisan Aadhaar Correction",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "PM Kisan Mobile Number Update"
+        "title": "PM Kisan Mobile Number Update",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "PM Kisan Beneficiary List"
+        "title": "PM Kisan Beneficiary List",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Kisan Credit Card Assistance"
+        "title": "Kisan Credit Card Assistance",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Soil Health Card"
+        "title": "Soil Health Card",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Crop Insurance Application"
+        "title": "Crop Insurance Application",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "PM Fasal Bima Yojana Services"
+        "title": "PM Fasal Bima Yojana Services",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Farmer Registration"
+        "title": "Farmer Registration",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Agriculture Subsidy Application"
+        "title": "Agriculture Subsidy Application",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Agriculture Scheme Status"
+        "title": "Agriculture Scheme Status",
+        "visibility": true
       }
     ],
     "title": "PM Kisan & Agriculture Services",
@@ -934,51 +1128,63 @@
       null,
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "National Scholarship Portal Registration"
+        "title": "National Scholarship Portal Registration",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Scholarship Application"
+        "title": "Scholarship Application",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Scholarship Renewal"
+        "title": "Scholarship Renewal",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Scholarship Application Status"
+        "title": "Scholarship Application Status",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Scholarship Payment Status"
+        "title": "Scholarship Payment Status",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Scholarship Profile Update"
+        "title": "Scholarship Profile Update",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Pre-Matric Scholarship"
+        "title": "Pre-Matric Scholarship",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Post-Matric Scholarship"
+        "title": "Post-Matric Scholarship",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Central Sector Scholarship"
+        "title": "Central Sector Scholarship",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "State Scholarship Services"
+        "title": "State Scholarship Services",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Student Document Upload"
+        "title": "Student Document Upload",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Student Scholarship Grievance"
+        "title": "Student Scholarship Grievance",
+        "visibility": true
       }
     ],
     "title": "Scholarship & Student Services",
@@ -990,67 +1196,83 @@
       null,
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "School Admission Form"
+        "title": "School Admission Form",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "College Admission Form"
+        "title": "College Admission Form",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "University Admission Form"
+        "title": "University Admission Form",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Online Examination Form"
+        "title": "Online Examination Form",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Exam Fee Payment"
+        "title": "Exam Fee Payment",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Admit Card Download"
+        "title": "Admit Card Download",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Result Download"
+        "title": "Result Download",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Marksheet Download"
+        "title": "Marksheet Download",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Migration Certificate Assistance"
+        "title": "Migration Certificate Assistance",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Transfer Certificate Assistance"
+        "title": "Transfer Certificate Assistance",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "NIELIT Registration"
+        "title": "NIELIT Registration",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "NIOS Admission"
+        "title": "NIOS Admission",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "NIOS Examination Form"
+        "title": "NIOS Examination Form",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "IGNOU Admission"
+        "title": "IGNOU Admission",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "IGNOU Examination Form"
+        "title": "IGNOU Examination Form",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Entrance Exam Registration"
+        "title": "Entrance Exam Registration",
+        "visibility": true
       }
     ],
     "title": "Education & Exam Services",
@@ -1062,51 +1284,63 @@
       null,
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Employment Exchange Registration"
+        "title": "Employment Exchange Registration",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Employment Registration Renewal"
+        "title": "Employment Registration Renewal",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Job Seeker Profile Update"
+        "title": "Job Seeker Profile Update",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Government Job Application"
+        "title": "Government Job Application",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Private Job Application Assistance"
+        "title": "Private Job Application Assistance",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Apprenticeship Registration"
+        "title": "Apprenticeship Registration",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "National Career Service Registration"
+        "title": "National Career Service Registration",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Job Application Status"
+        "title": "Job Application Status",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Admit Card Download"
+        "title": "Admit Card Download",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Government Job Result Download"
+        "title": "Government Job Result Download",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Employment Certificate Assistance"
+        "title": "Employment Certificate Assistance",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Job Portal Profile Creation"
+        "title": "Job Portal Profile Creation",
+        "visibility": true
       }
     ],
     "title": "Employment & Job Services",
@@ -1118,51 +1352,63 @@
       null,
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Bank Account Opening Assistance"
+        "title": "Bank Account Opening Assistance",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Savings Account Application"
+        "title": "Savings Account Application",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Current Account Application"
+        "title": "Current Account Application",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Bank KYC Update"
+        "title": "Bank KYC Update",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Bank Mobile Number Update"
+        "title": "Bank Mobile Number Update",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Bank Nominee Update"
+        "title": "Bank Nominee Update",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Passbook Assistance"
+        "title": "Passbook Assistance",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Bank Statement Download Assistance"
+        "title": "Bank Statement Download Assistance",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "AePS Service Assistance"
+        "title": "AePS Service Assistance",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Domestic Money Transfer Assistance"
+        "title": "Domestic Money Transfer Assistance",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Pension Account Assistance"
+        "title": "Pension Account Assistance",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Banking Grievance Assistance"
+        "title": "Banking Grievance Assistance",
+        "visibility": true
       }
     ],
     "title": "Banking & Financial Services",
@@ -1174,51 +1420,63 @@
       null,
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "PMJJBY Registration"
+        "title": "PMJJBY Registration",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "PMSBY Registration"
+        "title": "PMSBY Registration",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Life Insurance Application Assistance"
+        "title": "Life Insurance Application Assistance",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Health Insurance Application Assistance"
+        "title": "Health Insurance Application Assistance",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Vehicle Insurance Renewal"
+        "title": "Vehicle Insurance Renewal",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Insurance Policy Download"
+        "title": "Insurance Policy Download",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Insurance Premium Payment"
+        "title": "Insurance Premium Payment",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Insurance Policy Status"
+        "title": "Insurance Policy Status",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Insurance Claim Assistance"
+        "title": "Insurance Claim Assistance",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Insurance Nominee Update"
+        "title": "Insurance Nominee Update",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Insurance KYC Update"
+        "title": "Insurance KYC Update",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Insurance Grievance"
+        "title": "Insurance Grievance",
+        "visibility": true
       }
     ],
     "title": "Insurance Services",
@@ -1230,51 +1488,63 @@
       null,
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "New FASTag Application"
+        "title": "New FASTag Application",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "FASTag Recharge"
+        "title": "FASTag Recharge",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "FASTag Balance Check"
+        "title": "FASTag Balance Check",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "FASTag Transaction History"
+        "title": "FASTag Transaction History",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "FASTag KYC Update"
+        "title": "FASTag KYC Update",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "FASTag Vehicle Change"
+        "title": "FASTag Vehicle Change",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "FASTag Replacement"
+        "title": "FASTag Replacement",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "FASTag Closure"
+        "title": "FASTag Closure",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "FASTag Status Check"
+        "title": "FASTag Status Check",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Railway Ticket Booking Assistance"
+        "title": "Railway Ticket Booking Assistance",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Bus Ticket Booking Assistance"
+        "title": "Bus Ticket Booking Assistance",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Transport Service Assistance"
+        "title": "Transport Service Assistance",
+        "visibility": true
       }
     ],
     "title": "FASTag & Transport Services",
@@ -1286,59 +1556,73 @@
       null,
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Electricity Bill Payment"
+        "title": "Electricity Bill Payment",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Electricity Bill Download"
+        "title": "Electricity Bill Download",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Electricity Bill Status"
+        "title": "Electricity Bill Status",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "New Electricity Connection"
+        "title": "New Electricity Connection",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Electricity Name Correction"
+        "title": "Electricity Name Correction",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Electricity Meter Complaint"
+        "title": "Electricity Meter Complaint",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Water Bill Payment"
+        "title": "Water Bill Payment",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Water Bill Download"
+        "title": "Water Bill Download",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Gas Bill Payment"
+        "title": "Gas Bill Payment",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Piped Gas Bill Payment"
+        "title": "Piped Gas Bill Payment",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Mobile Recharge"
+        "title": "Mobile Recharge",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "DTH Recharge"
+        "title": "DTH Recharge",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Broadband Bill Payment"
+        "title": "Broadband Bill Payment",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Landline Bill Payment"
+        "title": "Landline Bill Payment",
+        "visibility": true
       }
     ],
     "title": "Utility Bill Payment Services",
@@ -1350,63 +1634,78 @@
       null,
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Land Record Search"
+        "title": "Land Record Search",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Khasra / Khatauni Download"
+        "title": "Khasra / Khatauni Download",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Bhu-Naksha / Land Map"
+        "title": "Bhu-Naksha / Land Map",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Land Record Correction"
+        "title": "Land Record Correction",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Mutation Application"
+        "title": "Mutation Application",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Mutation Status"
+        "title": "Mutation Status",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Property Tax Payment"
+        "title": "Property Tax Payment",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Property Tax Receipt Download"
+        "title": "Property Tax Receipt Download",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Property Registration Assistance"
+        "title": "Property Registration Assistance",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "E-Stamp Services"
+        "title": "E-Stamp Services",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Municipal Birth Services"
+        "title": "Municipal Birth Services",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Municipal Death Services"
+        "title": "Municipal Death Services",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Building Permission Assistance"
+        "title": "Building Permission Assistance",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Water Connection Application"
+        "title": "Water Connection Application",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Municipal Grievance"
+        "title": "Municipal Grievance",
+        "visibility": true
       }
     ],
     "title": "Property, Land & Municipal Services",
@@ -1418,47 +1717,58 @@
       null,
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Labour Registration"
+        "title": "Labour Registration",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Construction Worker Registration"
+        "title": "Construction Worker Registration",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Labour Card Application"
+        "title": "Labour Card Application",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Labour Card Renewal"
+        "title": "Labour Card Renewal",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Labour Card Status"
+        "title": "Labour Card Status",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Worker Scheme Application"
+        "title": "Worker Scheme Application",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Maternity Benefit Scheme Assistance"
+        "title": "Maternity Benefit Scheme Assistance",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Worker Scholarship Assistance"
+        "title": "Worker Scholarship Assistance",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Labour Welfare Scheme"
+        "title": "Labour Welfare Scheme",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Labour Grievance"
+        "title": "Labour Grievance",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Contract Labour Registration Assistance"
+        "title": "Contract Labour Registration Assistance",
+        "visibility": true
       }
     ],
     "title": "Labour & Worker Services",
@@ -1470,51 +1780,63 @@
       null,
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "PM Awas Yojana Application"
+        "title": "PM Awas Yojana Application",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "PM Awas Yojana Status"
+        "title": "PM Awas Yojana Status",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Ujjwala Yojana Assistance"
+        "title": "Ujjwala Yojana Assistance",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "PM SVANidhi Application"
+        "title": "PM SVANidhi Application",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "PM Vishwakarma Registration"
+        "title": "PM Vishwakarma Registration",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "PM Jan Dhan Account Assistance"
+        "title": "PM Jan Dhan Account Assistance",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Sukanya Samriddhi Assistance"
+        "title": "Sukanya Samriddhi Assistance",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Atal Pension Yojana Assistance"
+        "title": "Atal Pension Yojana Assistance",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Senior Citizen Scheme Assistance"
+        "title": "Senior Citizen Scheme Assistance",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Social Welfare Scheme Status"
+        "title": "Social Welfare Scheme Status",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Government Scheme Eligibility Check"
+        "title": "Government Scheme Eligibility Check",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Scheme Beneficiary Status"
+        "title": "Scheme Beneficiary Status",
+        "visibility": true
       }
     ],
     "title": "Social Welfare Schemes",
@@ -1526,47 +1848,58 @@
       null,
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Online Grievance Registration"
+        "title": "Online Grievance Registration",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "CPGRAMS Grievance Assistance"
+        "title": "CPGRAMS Grievance Assistance",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Consumer Complaint Assistance"
+        "title": "Consumer Complaint Assistance",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "RTI Application Assistance"
+        "title": "RTI Application Assistance",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Legal Document Application Assistance"
+        "title": "Legal Document Application Assistance",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Affidavit Preparation Assistance"
+        "title": "Affidavit Preparation Assistance",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "e-Court Case Status"
+        "title": "e-Court Case Status",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Court Case Status Search"
+        "title": "Court Case Status Search",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Court Order Download"
+        "title": "Court Order Download",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Traffic Court Challan Assistance"
+        "title": "Traffic Court Challan Assistance",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Legal Services Authority Assistance"
+        "title": "Legal Services Authority Assistance",
+        "visibility": true
       }
     ],
     "title": "Legal & Citizen Services",
@@ -1578,43 +1911,53 @@
       null,
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Visa Application Assistance"
+        "title": "Visa Application Assistance",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "e-Visa Application Assistance"
+        "title": "e-Visa Application Assistance",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Travel Document Assistance"
+        "title": "Travel Document Assistance",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Railway ID Verification Assistance"
+        "title": "Railway ID Verification Assistance",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "International Travel Document Assistance"
+        "title": "International Travel Document Assistance",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Police Verification Assistance"
+        "title": "Police Verification Assistance",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Character Verification Assistance"
+        "title": "Character Verification Assistance",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Senior Citizen ID Assistance"
+        "title": "Senior Citizen ID Assistance",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Disability ID Assistance"
+        "title": "Disability ID Assistance",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Government ID Document Assistance"
+        "title": "Government ID Document Assistance",
+        "visibility": true
       }
     ],
     "title": "Travel & Other Identity Services",
@@ -1626,63 +1969,78 @@
       null,
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Document Scan"
+        "title": "Document Scan",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Document PDF Creation"
+        "title": "Document PDF Creation",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "PDF Merge"
+        "title": "PDF Merge",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "PDF Split"
+        "title": "PDF Split",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "PDF Compression"
+        "title": "PDF Compression",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "PDF to JPG Conversion"
+        "title": "PDF to JPG Conversion",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "JPG to PDF Conversion"
+        "title": "JPG to PDF Conversion",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Document Printing"
+        "title": "Document Printing",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Colour Printing"
+        "title": "Colour Printing",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Black & White Printing"
+        "title": "Black & White Printing",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Photo Printing"
+        "title": "Photo Printing",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Passport Photo Preparation"
+        "title": "Passport Photo Preparation",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Document Lamination"
+        "title": "Document Lamination",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Document Photocopy"
+        "title": "Document Photocopy",
+        "visibility": true
       },
       {
         "pdf_url": "https://b.indiacybercafe.com/example.pdf",
-        "title": "Document Upload Assistance"
+        "title": "Document Upload Assistance",
+        "visibility": true
       }
     ],
     "title": "Digital Document & Printing Services",
