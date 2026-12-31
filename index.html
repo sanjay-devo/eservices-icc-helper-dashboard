@@ -1554,9 +1554,39 @@
         scroll-behavior: auto !important;
       }
     }
+
+    /* Full-screen auth gate shown until admin role is verified */
+    .auth-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: var(--surface-page);
+      display: grid;
+      place-items: center;
+    }
+
+    .auth-gate[hidden] {
+      display: none;
+    }
+
+    .auth-spinner {
+      width: 34px;
+      height: 34px;
+      border: 3px solid var(--border-strong);
+      border-top-color: var(--color-primary);
+      border-radius: 50%;
+      animation: authSpin 0.7s linear infinite;
+    }
+
+    @keyframes authSpin {
+      to { transform: rotate(360deg); }
+    }
   </style>
 </head>
 <body>
+  <div id="authGate" class="auth-gate" aria-label="Verifying access">
+    <div class="auth-spinner" aria-hidden="true"></div>
+  </div>
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <header class="navbar">
@@ -1602,6 +1632,13 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="3"/>
             <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </button>
+        <button id="signOutBtn" type="button" class="btn-icon danger" aria-label="Sign out" title="Sign out">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+            <polyline points="16 17 21 12 16 7"/>
+            <line x1="21" y1="12" x2="9" y2="12"/>
           </svg>
         </button>
         <button id="addServiceTopBtn" type="button" class="btn btn-primary btn-sm">
@@ -2217,11 +2254,12 @@
       /* ===================================================================
          Firebase RTDB REST Client
          =================================================================== */
-      function buildDbEndpoint(path) {
+      function buildDbEndpoint(path, tokenOverride = "") {
         const cleanPath = String(path || "").replace(/^\/+/, "");
         const base = `${state.dbUrl}/${cleanPath}.json`;
-        if (state.authToken) {
-          return `${base}?auth=${encodeURIComponent(state.authToken)}`;
+        const token = state.authToken || tokenOverride;
+        if (token) {
+          return `${base}?auth=${encodeURIComponent(token)}`;
         }
         return base;
       }
@@ -2232,7 +2270,15 @@
           options.headers["Content-Type"] = "application/json";
           options.body = JSON.stringify(body);
         }
-        const res = await fetch(buildDbEndpoint(path), options);
+        let idToken = "";
+        if (!state.authToken && window.__iccAuth && typeof window.__iccAuth.getToken === "function") {
+          try {
+            idToken = await window.__iccAuth.getToken();
+          } catch {
+            idToken = "";
+          }
+        }
+        const res = await fetch(buildDbEndpoint(path, idToken), options);
         if (!res.ok) {
           let detail = `${res.status} ${res.statusText}`;
           try {
@@ -3632,9 +3678,84 @@
         }
       });
 
-      // Kick off initial load
-      loadCategories();
+      // Wait for Firebase Auth admin guard before loading
+      const startDashboard = () => loadCategories();
+      if (window.__iccAuth && window.__iccAuth.ready) {
+        startDashboard();
+      } else {
+        window.addEventListener("icc-auth-ready", startDashboard, { once: true });
+      }
     })();
+  </script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getAuth,
+      onAuthStateChanged,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getDatabase,
+      ref,
+      get
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyB2rdhfeLpV0p_uLL_t4rwt4BGBpYFOtsg",
+      authDomain: "eservices-icc-helper-app.firebaseapp.com",
+      databaseURL: "https://eservices-icc-helper-app-default-rtdb.firebaseio.com",
+      projectId: "eservices-icc-helper-app",
+      storageBucket: "eservices-icc-helper-app.firebasestorage.app",
+      messagingSenderId: "309964317431"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getDatabase(app);
+    const gate = document.getElementById("authGate");
+    const signOutBtn = document.getElementById("signOutBtn");
+
+    window.__iccAuth = {
+      ready: false,
+      user: null,
+      async getToken() {
+        if (!auth.currentUser) return "";
+        return auth.currentUser.getIdToken();
+      },
+      async signOut() {
+        await signOut(auth);
+        window.location.replace("login.html");
+      }
+    };
+
+    if (signOutBtn) {
+      signOutBtn.addEventListener("click", () => {
+        window.__iccAuth.signOut();
+      });
+    }
+
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        window.location.replace("login.html");
+        return;
+      }
+      try {
+        const snap = await get(ref(db, `users/${user.uid}/role`));
+        if (!snap.exists() || snap.val() !== "admin") {
+          await signOut(auth);
+          window.location.replace("login.html");
+          return;
+        }
+        window.__iccAuth.user = user;
+        window.__iccAuth.ready = true;
+        if (gate) gate.hidden = true;
+        window.dispatchEvent(new CustomEvent("icc-auth-ready"));
+      } catch {
+        await signOut(auth).catch(() => {});
+        window.location.replace("login.html");
+      }
+    });
   </script>
 </body>
 </html>
